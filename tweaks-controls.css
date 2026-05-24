@@ -1,0 +1,106 @@
+/* ============================================================
+   Tweaks overrides — applied via [data-vibe], [data-voice]
+   attributes on <html> and CSS custom prop --tw-play (0..1)
+   ============================================================ */
+
+html { --tw-play: 1; }
+
+/* ---- VIBE : palette via hue-rotate on the whole root ---- */
+/* "sunset" is default — no filter */
+html[data-vibe="ocean"]  .hh-root { filter: hue-rotate(195deg) saturate(.95); }
+html[data-vibe="forest"] .hh-root { filter: hue-rotate(95deg)  saturate(.85); }
+
+/* The decorative blobs (first three absolute children of .hh-root)
+   are made of saturated colors — let the same filter push them.
+   Marquee stays dark because filter applies uniformly. */
+
+/* ---- PLAYFULNESS : --tw-play ranges 0 (serious) → 1 (max) ---- */
+
+/* Scribbles (the Caveat handwritten accents) fade out as we get serious */
+.hh-scribble {
+  opacity: var(--tw-play) !important;
+  transform: rotate(calc(-3deg * var(--tw-play))) !important;
+  transition: opacity .25s, transform .25s;
+}
+
+/* Sticker wiggle: amplitude scales with playfulness; at 0 it vanishes */
+.hh-sticker {
+  opacity: var(--tw-play) !important;
+  animation-duration: calc(2.2s / (.4 + var(--tw-play))) !important;
+}
+html:not([style*="--tw-play"]) .hh-sticker { animation-play-state: running; }
+/* When play is 0 kill the animation entirely so nothing wobbles */
+html[data-play="0"] .hh-sticker { animation: none !important; transform: rotate(0) !important; }
+
+/* Decorative blobs (immediate absolute-positioned children of .hh-root with border-radius:50%) */
+.hh-root > div[style*="border-radius"][style*="filter: blur"] {
+  opacity: calc(.5 * var(--tw-play)) !important;
+  transition: opacity .25s;
+}
+
+/* Hero floating cards: scale their rotation by playfulness via CSS var.
+   We can't override inline transforms easily, so we add a wrapping filter
+   instead: scale the rotation visually by re-applying a transform. */
+.hh-lesson-card,
+.hh-chat-card {
+  /* Override the inline rotate by stacking a counter-rotate that scales with (1 - play).
+     At play=1: no counter, full original tilt.
+     At play=0: counter cancels the original tilt completely. */
+  transform: rotate(calc(-4deg * (1 - var(--tw-play)))) translateZ(0) !important;
+  transition: transform .3s ease;
+}
+/* Restore the chat card's original +3deg tilt sign on the right side */
+.hh-chat-card {
+  transform: rotate(calc(3deg * var(--tw-play))) translateZ(0) !important;
+}
+.hh-lesson-card {
+  transform: rotate(calc(-4deg * var(--tw-play))) translateZ(0) !important;
+}
+
+/* Marquee gets faster with playfulness */
+.hh-marquee-track {
+  animation-duration: calc(40s / (.3 + var(--tw-play))) !important;
+}
+
+/* The video "upload your video here →" caveat hint and small caveat accents */
+[style*="Caveat"]:not(.hh-h1):not(h1) {
+  opacity: calc(.4 + .6 * var(--tw-play));
+  transition: opacity .25s;
+}
+
+/* ---- VOICE : headline typography ---- */
+
+/* Default "display" — leave as authored (Rubik 900). */
+
+html[data-voice="scribble"] .hh-h1,
+html[data-voice="scribble"] .hh-h2 {
+  font-family: 'Caveat', cursive !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  line-height: 1 !important;
+}
+html[data-voice="scribble"] .hh-h1 { font-size: 92px !important; }
+html[data-voice="scribble"] .hh-h2 { font-size: 60px !important; }
+/* The gradient-clipped span inside h1 keeps its gradient but rendered in Caveat */
+html[data-voice="scribble"] .hh-h1 span,
+html[data-voice="scribble"] .hh-h2 span { font-family: inherit !important; }
+
+html[data-voice="stencil"] .hh-h1,
+html[data-voice="stencil"] .hh-h2 {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -.04em !important;
+  line-height: .95 !important;
+}
+html[data-voice="stencil"] .hh-h1 { font-size: 56px !important; }
+html[data-voice="stencil"] .hh-h2 { font-size: 38px !important; }
+html[data-voice="stencil"] .hh-h1 span,
+html[data-voice="stencil"] .hh-h2 span { font-family: inherit !important; }
+
+@media (max-width: 900px) {
+  html[data-voice="scribble"] .hh-h1 { font-size: 64px !important; }
+  html[data-voice="scribble"] .hh-h2 { font-size: 44px !important; }
+  html[data-voice="stencil"]  .hh-h1 { font-size: 40px !important; }
+  html[data-voice="stencil"]  .hh-h2 { font-size: 30px !important; }
+}
