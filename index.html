@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>אדם טוב · תרגול עברית</title>
+<meta name="claude:search" content="Hebrew practice app prototype for upper-intermediate Spanish speakers, done alone after a live class. Two lessons about good people and volunteering, each a path of step cards opened one after another: word key, listening, recall, grammar, writing and speaking, with immediate feedback. White with geometric blue and sand chevrons, all in Hebrew. Similar to a Duolingo-style homework app.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0B1B29);--ink:light-dark(#1F2D38,#EDF4F9);--soft:light-dark(#566470,#AFC3D3);--card:light-dark(#FFFFFF,#12293C);--line:light-dark(#D3DEE6,#2C4A61);--navy:#106095;--deep:light-dark(#FFFFFF,#0B1B29);--blue:#1272B2;--sky:#1F97D4;--sand:light-dark(#F1EEEA,#3A3631);--ice:light-dark(#E3F4FC,#16405C);--link:light-dark(#106095,#7CC8F0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Open Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.08;font-weight:800}h2{font-size:clamp(23px,4vw,30px);line-height:1.2;font-weight:800}h3{font-size:19px;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}[hidden]{display:none!important}
+.small{font-size:14px;color:var(--soft)}
+.wrap{max-width:1080px;margin:auto;padding-inline:20px}.narrow{max-width:640px}
+.main{display:block;width:100%;background:var(--blue);color:#fff;font-weight:700;font-size:19px;border-radius:8px;padding:14px 24px;min-height:58px;box-shadow:0 4px 0 #0B4A75}
+.main:active{transform:translateY(4px);box-shadow:0 1px 0 #0B4A75}.main:disabled{opacity:.4;cursor:default}
+.ghost{border:2px solid var(--line);border-radius:8px;padding:8px 18px;font-weight:500;background:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);border-bottom:1px solid var(--line)}.uh{display:block;height:44px;width:auto;background:#fff;border-radius:4px;padding:2px 4px}.brand{display:flex;align-items:center;gap:12px}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.logo{font-weight:800;font-size:19px;direction:ltr;min-height:44px}.logo b{color:var(--sky)}.logo{color:var(--link);font-size:15px}
+.seg{display:flex;background:var(--ice);border-radius:8px;padding:3px}.seg button{padding:5px 16px;border-radius:9px;font-weight:500}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+</style>
+<header><div class="wrap"><div class="brand"><img class="uh" src="uh-logo.png" alt="Universidad Hebraica, Única y Humanista"><button class="logo" id="home" aria-label="לדף הפתיחה">HEBREW <b>HACK</b></button></div></div></header>
+
+<style>
+.hero{background:var(--bg);border-bottom:6px solid var(--blue);padding-block:26px 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:end}
+.hero p{font-size:18px;margin:14px 0 22px;max-width:34em}.hero .txt{padding-bottom:40px}.hero h1{color:var(--link)}
+.crowd{display:block;width:100%;height:auto}
+ .join{background:var(--ice);border-radius:10px;padding:18px;margin-top:20px}.join label{display:block;font-weight:500;margin-bottom:6px}
+.join input{width:100%;min-height:52px;border:1px solid #B9CBD8;border-radius:8px;padding:8px 16px;background:#fff;color:#1F2D38;font-size:18px}.he{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}.he button{background:#fff;color:#1F2D38;border-radius:8px;min-height:62px;font-weight:700;font-size:20px;border:3px solid #B9CBD8}.he button[aria-pressed=true]{border-color:var(--blue)}
+.he .m,.m{color:light-dark(#1F5FA8,#9cc8f5)}.he .m{color:#1F5FA8}.f{color:light-dark(#B0246A,#ff9fc4)}.he .f{color:#B0246A}
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-block:32px 56px}
+.lc{display:block;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:20px 22px;width:100%}.lc:hover{border-color:var(--blue)}.pb{display:block;height:9px;border-radius:9px;background:var(--line);margin-top:14px;overflow:hidden}.pb i{display:block;height:100%;background:var(--blue)}
+@media(max-width:720px){.hero .wrap,.lessons{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.hero .wrap{gap:10px}}
+</style>
+<main>
+<section id="vHome">
+ <div class="hero"><div class="wrap"><div class="txt"><h1>מיהו אדם טוב?</h1><p id="hi">תרגול קצר אחרי השיעור: נזכרים, מקשיבים, כותבים ומדברים.</p><div class="join" id="join"><label for="nm">איך קוראים לכם?</label><input id="nm" autocomplete="off" maxlength="30" placeholder="השם שלכם"><label style="margin-top:14px">באיזו לשון לפנות אליכם?</label><div class="he" id="he"><button class="m" data-g="m" aria-pressed="false">לשון זכר<small>אני מתנדב</small></button><button class="f" data-g="f" aria-pressed="false">לשון נקבה<small>אני מתנדבת</small></button></div></div><button class="main" id="go">מתחילים</button></div><svg class="crowd" id="crowd" viewBox="0 0 560 330" role="img" aria-label="חמישה מגיבים בבלוג"></svg></div></div>
+ <div class="wrap lessons" id="lessons"></div>
+</section>
+
+<style>
+#vRun{padding-block:18px 60px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}.path{flex:1}.pt{display:block;font-size:14px;color:var(--soft);margin-bottom:5px}.path i{display:block;height:9px;border-radius:9px;background:var(--line);overflow:hidden}.path b{display:block;height:100%;background:var(--blue);transition:width .35s}
+.x{width:44px;font-size:26px;line-height:1}
+.ask{margin:6px 0 20px}.ask h2+p{margin-top:6px;color:var(--soft)}
+.stage{background:var(--card);border-radius:10px;padding:24px;margin-bottom:18px;border:1px solid var(--line)}
+.voice{display:flex;gap:18px;align-items:center}.voice svg{width:92px;height:92px;flex:none;border-radius:50%;background:var(--ice)}
+.play{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:30px;padding:8px 20px;font-weight:700;min-height:52px}
+.play::before{content:"";border:9px solid transparent;border-inline-end:0;border-inline-start:14px solid currentColor}
+.play.on::before{border:0;width:14px;height:16px;border-inline:5px solid currentColor}
+.post-card{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:16px}.sayto{display:flex;align-items:center;gap:16px}.sayto svg{width:92px;height:92px;border-radius:50%;background:var(--ice);flex:none}
+.opt.soft{background:var(--sand);border-style:dashed;opacity:.8}.vac p{padding:8px 0;font-size:21px;font-weight:500;border-bottom:1px solid var(--line)}.vac p:last-child{border:0}.vac .q{color:var(--soft);font-size:17px;font-weight:400}
+.film{border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}.film svg{display:block;width:100%;height:auto}.film .cap{background:#0B2C44;color:#fff;padding:12px 16px;min-height:82px;font-size:18px}.film #th,.film #cup{transition:opacity .35s}.bars{opacity:0;transition:opacity .15s}.on .bars{opacity:1}.bars rect{transform-box:fill-box;transform-origin:center}.on .bars rect{animation:bar .5s infinite alternate ease-in-out}.on .bars rect:nth-child(2){animation-duration:.38s}.on .bars rect:nth-child(3){animation-duration:.6s}@keyframes bar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+#fa>g,#fb>g{transition:opacity .3s,transform .3s}.film.talking g:not(.on)>.who{opacity:.55}.on>.who{animation:nod 1.6s infinite ease-in-out}@keyframes nod{50%{transform:translateY(-2px)}}
+.part{position:relative;z-index:1;background:var(--bg);padding-block:4px;display:block!important;margin:20px 0 12px!important;font-weight:700;color:var(--link)}.jump{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-10px 0 16px;font-size:14px;color:var(--soft)}.jump{border:2px dashed var(--line);border-radius:10px;padding:4px 8px}.rev{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;border:2px dashed var(--line);border-radius:10px;padding:8px 14px;margin-bottom:14px;font-size:14px;color:var(--soft)}.rev button{color:var(--link);font-weight:700;text-decoration:underline}.he small{display:block;font-size:14px;font-weight:400}#next,#nx,#ok,#ps{background:var(--card);color:var(--link);border:2px solid var(--blue);box-shadow:none}#next::after,#nx::after,#ok::after,#ps::after{content:" ←"}.jump button{border:1px solid var(--line);border-radius:8px;padding:0 14px;color:var(--link);font-weight:700}.jump button:disabled{opacity:.35}.jump span{text-align:center}.sty{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:6px;margin-inline:-6px;width:calc(100% + 12px);text-align:center}.sty thead th{color:var(--soft);font-size:15px;font-weight:700;padding:4px}.sty .rw{text-align:start;font-size:16px;color:var(--link);padding:12px 4px 2px}.sty td{background:var(--ice);border-radius:8px;height:84px;font-size:19px;font-weight:700;line-height:1.25;padding:6px}.sty td.sl{background:var(--blue);color:#fff}.sty thead th.sl{color:var(--link)}.sty td button{width:100%;height:100%;font:inherit}.kb{display:grid;gap:6px;margin:14px 0 6px;background:var(--ice);border-radius:10px;padding:8px}.kb>div{display:flex;gap:5px;justify-content:center}.kb button{flex:1;max-width:46px;min-height:46px;background:var(--card);border-radius:6px;font-size:20px;font-weight:500;box-shadow:0 2px 0 var(--line);padding:0;touch-action:manipulation}.kb button:active{background:var(--blue);color:#fff}.kb .wd{max-width:64px;flex:1.5}.kb .sp{max-width:none;flex:5;font-size:15px}.bk{display:grid;gap:8px}.bk button{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:10px 14px;font-size:18px;line-height:1.5}.bk .cur{border-color:var(--blue);background:var(--ice)}.bk .ok{border-color:var(--line)}.bk .gap{min-width:3em}.tf{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px}.tf p{font-weight:700;margin-bottom:8px}.tf>div{display:flex;gap:8px}.tf>div button{flex:1;border:2px solid var(--line);border-radius:8px}.tf.ok>div{display:block;background:var(--ice);border-radius:6px;padding:6px 10px}.tf.no>div{background:var(--sand)}.mini{flex:none;width:46px;min-height:46px;padding:0;justify-content:center;border-radius:50%;align-self:center}.rd{border:2px solid var(--line);border-radius:10px;padding:4px 18px;margin-bottom:18px;background:var(--card)}.rd summary{cursor:pointer;font-weight:700;color:var(--link);min-height:44px;display:flex;align-items:center}.rd p{margin:0 0 12px}.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr))!important;gap:6px!important}.cats button{padding:4px 2px!important;font-size:16px}.todo{margin:0 0 20px;padding-inline-start:24px;font-weight:500}.todo li{margin-bottom:6px}.tal{display:flex;flex-wrap:wrap;gap:6px 18px}.tr{border:2px solid var(--line);border-radius:10px;padding:12px;margin-bottom:16px}.tr button{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;width:100%;text-align:start;padding:8px 10px;border-radius:8px}.tr button b{color:var(--link)}.tr .cur{background:var(--ice)}.heard{white-space:nowrap}.wk .heard b{font-size:16px;color:var(--link)}.gs{margin-top:18px}.gs p{padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}.gs button{display:inline-block;min-width:5em;min-height:40px;border:2px dashed var(--sky);border-radius:8px;vertical-align:middle}.gs button.cur{border:3px solid var(--blue);background:var(--ice)}.gok{background:var(--ice);border-radius:6px;padding:2px 8px}.tp{display:grid;gap:8px}.tp div{display:flex;gap:8px;align-items:center}.tp .opt{flex:1;display:flex;gap:10px;align-items:baseline;min-height:56px}.tp .opt b{font-size:19px;min-width:4.2em}.tp .opt span{color:var(--soft);font-size:15px}.tp .play{flex:none;width:46px;min-height:46px;padding:0;justify-content:center;border-radius:50%}.fw{position:relative}.fw #pl{position:absolute;inset:0 0 56px;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 8px #fff8}.fw #pl::before{content:"";position:absolute;inset:0;margin:auto;transform:translateX(3px);width:0;height:0;border-style:solid;border-width:17px 0 17px 28px;border-color:transparent transparent transparent #fff}.sty td button::before{content:"";display:inline-block;margin-inline-end:7px;border-style:solid;border-width:5px 8px 5px 0;border-color:transparent currentColor transparent transparent}.film video{display:block;width:100%;aspect-ratio:8/5;background:#0B2A45}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.cmp .play{justify-content:center;width:100%}.cmp .play:disabled{opacity:.4;cursor:default}.vt{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}.vt th{background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:7px 2px}.vt td{border:1px solid var(--line);height:42px;font-size:15px;font-weight:500;padding:2px}.vt tr:nth-child(even) td{background:var(--ice)}.vt td button{width:100%;min-height:40px;border:2px dashed var(--sky);border-radius:4px;background:var(--bg)}.vt td button.cur{border:3px solid var(--blue);background:var(--ice)}.vt .gv{font-weight:800;color:var(--link)}.vt td.ok{background:var(--ice)!important;font-weight:800}.vt .ask{background:var(--ice);outline:3px solid var(--blue);outline-offset:-3px;font-weight:800;font-size:20px}
+.player{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:grid;gap:10px}.pr{display:flex;align-items:center;gap:8px}.pr .play{flex:1;justify-content:center}.pr>span,.pr>label{min-width:62px;font-size:15px;color:var(--soft)}
+#spd button{flex:1;padding:6px 4px 5px;font-size:15px;line-height:1.2;border:2px solid var(--line);border-radius:8px;font-weight:500}#spd svg{display:block;width:54px;height:39px;margin:0 auto 3px}#spd button[aria-pressed=true]{background:var(--ice);border-color:var(--sky);font-weight:700}#vol{flex:1;height:44px;accent-color:var(--blue);margin:0}#vo{min-width:46px;text-align:end;font-size:15px}
+.slow{text-decoration:underline;text-underline-offset:4px;padding:0 10px;font-size:15px}
+.opts{display:grid;gap:10px}.opts.row{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:12px 18px;text-align:start;font-weight:500;min-height:54px}.row .opt{text-align:center;font-size:19px}
+.opt:hover{border-color:var(--blue)}.opt.good{background:var(--ice);border-color:var(--sky);box-shadow:0 0 0 5px #1f97d444;animation:glow .5s}.opt.bad{opacity:.45;text-decoration:line-through}
+@keyframes glow{from{box-shadow:0 0 0 0 #1f97d4}50%{box-shadow:0 0 0 14px #1f97d455}}
+.big{font-size:clamp(23px,5vw,31px);font-weight:700;line-height:1.5;text-align:center}.gap{display:inline-block;min-width:3.4em;border-bottom:4px solid var(--blue);text-align:center;padding:0 6px}.gap.good{background:var(--ice);border-radius:8px}
+mark{background:var(--sand);color:inherit;border-radius:7px;padding:0 6px}.was{text-align:center;color:var(--soft);margin-bottom:8px}
+.type{display:flex;gap:10px}.type input{flex:1;border:2px solid var(--line);border-radius:8px;padding:10px 16px;font-size:21px;background:var(--card);min-height:56px}.type .main{width:auto}
+textarea{width:100%;min-height:130px;border:2px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--card);font-size:18px;resize:vertical}
+.fb{border-radius:8px;padding:14px 18px;margin-block:14px;background:var(--sand)}.fb.good{background:var(--ice)}.fb .h{display:block}
+.tiles{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;min-height:56px}.tile{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:8px;padding:7px 16px;font-size:20px;font-weight:500}.line{border-bottom:3px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.chain p{background:var(--ice);border-radius:8px;padding:10px 16px;margin-bottom:18px;position:relative;font-weight:500}.chain p::after{content:"";position:absolute;bottom:-15px;right:34px;width:9px;height:13px;background:var(--sky);border-radius:0}
+.rec{width:112px;height:112px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:19px;display:block;margin:4px auto 12px;box-shadow:0 0 0 10px var(--sand)}.rec.on{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 20px var(--sand)}}
+.selfc{display:flex;flex-wrap:wrap;gap:8px}.selfc button{border:2px solid var(--line);border-radius:30px;padding:4px 16px}.selfc button[aria-pressed=true]{background:var(--ice);border-color:var(--sky)}
+.take{display:block;margin:12px 0}audio{width:100%;display:block}
+.links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.links button{text-decoration:underline;text-underline-offset:4px;color:var(--soft)}
+.post{display:flex;gap:12px;margin-bottom:12px}.post svg,.me{width:46px;height:46px;border-radius:50%;background:var(--ice);flex:none}.me{background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}.post p{background:var(--card);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:10px 16px;overflow-wrap:anywhere}.post.mine p{background:var(--sand)}
+@media(max-width:480px){.stage{padding:18px}.voice{gap:12px}.voice svg{width:72px;height:72px}.type{flex-direction:column}.type .main{width:100%}}
+</style>
+<style>
+#vPath{padding-block:18px 130px}.lh{background:var(--navy);color:#fff;border-radius:10px;padding:22px 24px;margin-top:10px;position:relative;overflow:hidden}.lh::after{content:"";position:absolute;width:230px;height:100%;top:0;left:-20px;background:var(--sky);opacity:.55;clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}.lh>*{position:relative;z-index:1}.lh .pb{background:#ffffff2b}.lh p{margin:6px 0 12px}
+.steps{list-style:none;margin:14px 0 0;padding:0;position:relative}.steps::before{content:"";position:absolute;right:23px;top:40px;bottom:40px;width:2px;background:var(--line)}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:11px}.steps li>span{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-weight:700;position:relative}
+.steps .on>span{background:var(--navy);border-color:var(--navy)}.steps .on>span::after{content:"";width:13px;height:13px;border-radius:50%;background:#fff}.steps .now>span{border-color:var(--blue);box-shadow:0 0 0 5px var(--sand)}
+.sc{width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:11px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.sc b{display:block;font-size:19px;line-height:1.3}.sc em{font-style:normal;font-size:14px;border-radius:10px;padding:3px 12px;border:1px solid var(--line)}.now .sc{border-color:var(--sky)}.now .sc em{background:var(--blue);color:#fff;border:0;font-weight:700}.sc:disabled{background:none;cursor:default}.sc:disabled b{color:var(--soft);font-weight:500}.sc:disabled em{border:0}
+.dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 max(14px,env(safe-area-inset-bottom));z-index:5}.dock .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between}.dock .main{width:auto;min-width:150px}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}.play.pic{display:block;padding:0 0 8px;border-radius:8px;overflow:hidden;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:17px}.play.pic::before{display:none}.play.pic svg{display:block;width:100%;margin-bottom:6px}.play.pic.on{border-color:var(--blue);background:var(--ice)}.wk .cue{font-size:19px;font-weight:500}.wk .rv{width:auto;border-radius:8px;border:2px solid var(--blue);color:var(--link);font-weight:700;padding:0 16px;min-height:44px}.wk:last-child{border:0}.wq{margin:18px 0 2px;color:var(--link)}.wq:first-child{margin-top:0}.wk b{font-size:22px}.wk p{grid-column:1;color:var(--soft);font-size:16px}.wk button{grid-column:2;grid-row:1/3;width:50px;min-height:50px;padding:0;justify-content:center;border-radius:50%}.can p{padding:11px 0;border-bottom:1px solid var(--line);font-weight:500}.can p:last-child{border:0}
+</style>
+<section id="vPath" class="wrap narrow" hidden></section>
+<section id="vRun" class="wrap narrow" hidden><div class="top"><button class="x" id="exit" aria-label="יציאה">×</button><div class="path" id="path"></div></div><div class="jump" id="jump" hidden><button id="jp">לדלג אחורה</button><span id="jn"></span><button id="jx">לדלג קדימה</button></div><div id="body" aria-live="polite"></div></section>
+
+
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const norm=s=>s.normalize('NFC').replace(/[\u0591-\u05C7]/g,'').replace(/[.,!?;:"'״׳()\-–]/g,' ').replace(/\s+/g,' ').trim();
+
+/* ---------- דמויות ---------- */
+const P={
+ ronit:{n:'מאיה',skin:'#E9B48F',hair:'#5B2E1F',top:'#1F97D4',k:'long',v:'airy'},
+ erez:{n:'ארז',skin:'#C98F66',hair:'#1d1512',top:'#157DC0',k:'beard',v:'rounded'},
+ david:{n:'דוד',skin:'#F0C4A2',hair:'#e9e6df',top:'#D5D0CA',k:'old',v:'buttery'},
+ maya:{n:'מאיה',skin:'#8A5638',hair:'#22140f',top:'#106095',k:'curl',v:'glassy'},
+ noam:{n:'נועם',skin:'#E3AC84',hair:'#B5622B',top:'#9FD6F0',k:'short',v:'rounded'},
+ savta:{n:'סבתא',skin:'#F0C4A2',hair:'#d9d5cc',top:'#D5D0CA',k:'bun',g:1,v:'buttery'},
+ tali:{n:'טלי',skin:'#DDA27A',hair:'#2d1c16',top:'#157DC0',k:'bun',v:'airy'}};
+const body=p=>{const h=p.hair;return `
+${p.k=='long'?`<path d="M20 52Q18 12 50 12T80 52L84 96H16Z" fill="${h}"/>`:''}${p.k=='curl'?`<g fill="${h}"><circle cx="28" cy="38" r="17"/><circle cx="50" cy="25" r="19"/><circle cx="72" cy="38" r="17"/><circle cx="24" cy="58" r="13"/><circle cx="76" cy="58" r="13"/></g>`:''}${p.k=='bun'?`<circle cx="50" cy="13" r="12" fill="${h}"/>`:''}
+<path d="M8 130Q10 88 50 88T92 130V270H8Z" fill="${p.top}"/><path d="M64 90Q90 96 92 130V270H72Q80 130 64 90Z" fill="#0002"/><path d="M41 70H59V90Q50 100 41 90Z" fill="${p.skin}"/><path d="M41 78Q50 86 59 78V84Q50 92 41 84Z" fill="#0002"/>
+<ellipse cx="50" cy="52" rx="23" ry="27" fill="${p.skin}"/>
+${p.k=='beard'?`<path d="M27 52Q28 82 50 82T73 52Q66 64 50 63T27 52Z" fill="${h}"/>`:''}
+${p.k=='curl'?`<path d="M28 44Q36 26 50 30T72 44Q62 34 50 36T28 44Z" fill="${h}"/>`:p.k=='old'||p.g?`${p.g?`<path d="M26 50Q22 20 50 20T74 50Q68 33 50 32T26 50Z" fill="${h}"/>`:''}<path d="M27 50Q22 36 30 34Q28 44 29 52ZM73 50Q78 36 70 34Q72 44 71 52Z" fill="${h}"/><g fill="none" stroke="#16211D" stroke-width="2"><circle cx="41" cy="51" r="7"/><circle cx="59" cy="51" r="7"/><path d="M48 51H52"/></g>`:`<path d="M26 50Q22 20 50 20T74 50Q70 34 56 33Q40 40 26 50Z" fill="${h}"/>`}
+<circle cx="41" cy="51" r="2.6" fill="#16211D"/><circle cx="59" cy="51" r="2.6" fill="#16211D"/><path d="M42 65Q50 72 58 65" fill="none" stroke="${p.k=='beard'?'#f7d6c0':'#16211D'}" stroke-width="2.6" stroke-linecap="round"/>`};
+const face=k=>`<svg viewBox="4 2 92 92" aria-hidden="true">${body(P[k])}</svg>`;
+$('crowd').innerHTML=`<g><path d="M0 0H96L176 86H78Z" fill="#D5D0CA"/><path d="M78 86H176L96 172H0Z" fill="#106095"/><path d="M0 172H96L176 258H78Z" fill="#1F97D4"/><path d="M78 258H176L110 330H12Z" fill="#157DC0"/><path d="M150 0H300L380 86H230Z" fill="#E3F4FC"/><path d="M230 86H380L300 172H150Z" fill="#1F97D4"/><path d="M150 172H300L380 258H230Z" fill="#106095"/><path d="M230 258H380L314 330H164Z" fill="#D5D0CA"/><path d="M400 60H500L560 124V186H518Z" fill="#E3F4FC"/><path d="M518 186H560V240L476 330H384Z" fill="#157DC0"/></g>`+[['david',30,95,1.15],['maya',400,90,1.2],['ronit',128,110,1.3],['noam',305,118,1.3],['erez',208,135,1.45]].map(([k,x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${body(P[k])}</g>`).join('')+
+[['46','18','אופטימי?','#FFFFFF'],['214','44','מי שעוזר!','#FFFFFF'],['398','12','מתנדבת','#FFFFFF']].map(([x,y,t,c])=>`<g transform="translate(${x} ${y})"><path d="M14 0H116Q130 0 130 14V38Q130 52 116 52H76L64 68L56 52H14Q0 52 0 38V14Q0 0 14 0Z" fill="${c}" stroke="#106095" stroke-width="3"/><text x="65" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#106095" style="direction:rtl">${t}</text></g>`).join('');
+
+/* ---------- תוכן. כל הטקסטים מקוריים ---------- */
+const TAG={past:'הווה או עבר',agr:'התאמה: מין ומספר',mishe:'מי ש...',para:'כדי או בשביל',inf:'שם פועל אחרי צריך',listen:'הבנת הנשמע',read:'הבנת הנקרא',pos:'סוגי מילים',vocab:'אוצר מילים'};
+const hPast=(a,r)=>/^מת.*(תי|נו|ו|ה)$/.test(a)&&/^הת/.test(r)?'הווה ועבר התערבבו. בעבר מתחילים ב־הת: התנדב...':/^מת/.test(a)&&/^הת/.test(r)?'זו צורת הווה. "אתמול" מבקש עבר: הת...':/^הת/.test(a)&&/^מת/.test(r)?'זו צורת עבר. כאן צריך הווה: מת...':/^הת/.test(a)&&/^הת/.test(r)?'הזמן נכון. בדקו את הסוף: מי עשה את זה?':'';
+const T=(was,s,r,tag,hint,alt)=>({k:'type',was,s,r,tag,hint,alt:alt||[]});
+const O=(q,t,r,tag,hint)=>({k:'order',q,t,r,tag,hint});
+const C=(s,o,r,tag,hint,x)=>Object.assign({k:'pick',s,o,r,tag,hint},x||{});
+const V=(who,text,o,r,hint)=>({k:'voice',who,text,o,r,tag:'listen',hint});
+const tali='שלום, מדברת טלי מהמתנ"ס. אנחנו מחפשים מתנדבים לשני מקומות. המקום הראשון: סיוע בשיעורי בית לילדים, בימי שני ורביעי אחרי הצהריים. המקום השני: חוג גיטרה לבני נוער, ביום חמישי בערב. אפשר להתקשר אליי עד יום שישי. תודה!';
+
+const two=(m,f)=>`<span class="m">${m}</span> / <span class="f">${f}</span>`,W=(w,x,h)=>({w,x,h:h||w});
+const ST=(n,min,a,items,x)=>Object.assign({n,min,a,items},x||{}),I=(qid,x,y)=>Object.assign(x,{qid},y||{});
+const BK=(q,tag,w,hint,x)=>Object.assign({k:'bank',q,tag,w,hint},x||{});
+const H=(who,n,q,o,r,soft,ok,sh,ask)=>({k:'talk',who,n,q,o,r,soft,ok,sh,ask,tag:'vocab',hint:'זה אומר משהו אחר. אתם רוצים להגיד שהיה ממש כיף.'});
+const SEA=`<svg class="post-card" viewBox="0 0 480 190" role="img" aria-label="חוף ים: שמש מצד אחד וענן גשם מצד שני"><path fill="#8FD3EE" d="M0 0H480V190H0Z"/><circle cx="388" cy="50" r="28" fill="#FFB347"/><path d="M0 92H480V140H0Z" fill="#2F8FB5"/><path d="M0 108Q30 101 60 108T120 108T180 108T240 108T300 108T360 108T420 108T480 108V114Q450 107 420 114T360 114T300 114T240 114T180 114T120 114T60 114T0 114Z" fill="#fff8"/><path d="M0 142Q130 120 270 138T480 132V190H0Z" fill="#EFE6D8"/><path d="M0 142Q130 120 270 138T480 132V140Q330 150 250 144T0 150Z" fill="#fff9"/>
+<g transform="translate(300 62)"><path d="M62 10L54 112H59L66 10Z" fill="#7a4a2b"/><path d="M0 46Q12 -6 64 0T128 46Q96 34 64 38T0 46Z" fill="#106095"/><path d="M42 40Q44 8 64 0Q84 8 86 40Q74 36 64 38T42 40Z" fill="#fff"/><path d="M-30 106L40 100L48 108L-22 115Z" fill="#106095"/></g>
+<g transform="translate(44 18)"><path d="M18 46A18 18 0 0 1 22 11A26 26 0 0 1 70 8A20 20 0 0 1 84 46Z" fill="#5d7483"/><g stroke="#2b5d78" stroke-width="3.5" stroke-linecap="round"><path d="M28 56L23 70M48 56L43 70M68 56L63 70M38 76L33 90M58 76L53 90"/></g></g></svg>`;
+const PLACES=[["חוף ים", "בחופשה הייתי בחוף הים.", "<path fill=\"#8FD3EE\" d=\"M0 0H120V70H0Z\"/><circle cx=\"92\" cy=\"18\" r=\"10\" fill=\"#FFB347\"/><path d=\"M0 34H120V56H0Z\" fill=\"#2F8FB5\"/><path d=\"M0 54Q40 44 120 52V70H0Z\" fill=\"#EFE6D8\"/><path d=\"M22 38Q36 16 52 36Z\" fill=\"#106095\"/><path d=\"M36 26L41 58\" stroke=\"#7a4a2b\" stroke-width=\"2.5\"/>"], ["הרים", "בחופשה הייתי בהרים.", "<path fill=\"#CDEAF5\" d=\"M0 0H120V70H0Z\"/><path d=\"M50 70L88 14L124 70Z\" fill=\"#1F97D4\"/><path d=\"M-6 70L38 22L82 70Z\" fill=\"#106095\"/><path d=\"M38 22L50 35L42 38L37 33L30 38L26 35ZM88 14L98 29L90 33L85 27L79 28Z\" fill=\"#fff\"/>"], ["עיר", "בחופשה הייתי בעיר גדולה.", "<path fill=\"#EFE6D8\" d=\"M0 0H120V70H0Z\"/><path d=\"M8 34H34V70H8ZM72 26H94V70H72Z\" fill=\"#7FB6E6\"/><path d=\"M30 12H58V70H30ZM90 40H114V70H90Z\" fill=\"#106095\"/><path d=\"M54 44H76V70H54Z\" fill=\"#157DC0\"/><path d=\"M36 20H41V26H36ZM47 20H52V26H47ZM36 33H41V39H36ZM47 33H52V39H47ZM36 46H41V52H36ZM47 46H52V52H47ZM96 47H100V52H96ZM104 47H108V52H104Z\" fill=\"#EFE6D8\"/>"], ["מלון", "בחופשה הייתי במלון.", "<path fill=\"#CDEAF5\" d=\"M0 0H120V70H0Z\"/><path d=\"M28 14H92V70H28Z\" fill=\"#157DC0\"/><path d=\"M28 14H92V20H28Z\" fill=\"#106095\"/><g fill=\"#EFE6D8\"><path d=\"M35 26H44V33H35ZM50 26H59V33H50ZM65 26H74V33H65ZM79 26H87V33H79ZM35 39H44V46H35ZM50 39H59V46H50ZM65 39H74V46H65ZM79 39H87V46H79Z\"/></g><path d=\"M46 52H74L78 58H42Z\" fill=\"#D5D0CA\"/><path d=\"M52 58H68V70H52Z\" fill=\"#0B4A75\"/><path d=\"M42 4H78V14H42Z\" fill=\"#fff\" stroke=\"#106095\" stroke-width=\"1.5\"/><text x=\"60\" y=\"12\" font-size=\"9\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#106095\" font-family=\"Arial\">HOTEL</text><path d=\"M0 66H120V70H0Z\" fill=\"#8CC58F\"/><path d=\"M14 66V50\" stroke=\"#7a4a2b\" stroke-width=\"3\"/><path d=\"M14 50Q4 44 2 52M14 50Q10 40 18 40M14 50Q24 44 27 52\" stroke=\"#3f7d4c\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>"], ["פארק", "בחופשה הייתי בפארק.", "<path fill=\"#CDEAF5\" d=\"M0 0H120V70H0Z\"/><path d=\"M0 46Q60 34 120 46V70H0Z\" fill=\"#8CC58F\"/><path d=\"M50 70Q56 52 78 42L84 43Q68 54 70 70Z\" fill=\"#EFE6D8\"/><path d=\"M22 56V34\" stroke=\"#7a4a2b\" stroke-width=\"5\"/><circle cx=\"22\" cy=\"24\" r=\"16\" fill=\"#5FA36A\"/><path d=\"M30 10A16 16 0 0 1 24 40A22 22 0 0 0 30 10Z\" fill=\"#3f7d4c\"/><path d=\"M80 50H112V54H80ZM80 57H112V61H80Z\" fill=\"#a8683a\"/><path d=\"M84 61V67M108 61V67\" stroke=\"#1F2D38\" stroke-width=\"3\"/>"], ["יער", "בחופשה הייתי ביער.", "<path fill=\"#DDEFE4\" d=\"M0 0H120V70H0Z\"/><g fill=\"#8CC58F\"><path d=\"M22 10L36 54H8ZM62 6L76 54H48ZM100 10L114 54H86Z\"/></g><path d=\"M0 54H120V70H0Z\" fill=\"#3f7d4c\"/><g fill=\"#7a4a2b\"><path d=\"M2 54H8V64H2ZM39 54H45V65H39ZM79 54H85V65H79ZM113 54H119V64H113Z\"/></g><g fill=\"#2f6b3c\"><path d=\"M5 12L24 56H-14ZM42 8L62 57H22ZM82 8L102 57H62ZM116 12L135 56H97Z\"/></g>"], ["מדבר", "בחופשה הייתי במדבר.", "<path fill=\"#CDEAF5\" d=\"M0 0H120V70H0Z\"/><circle cx=\"22\" cy=\"17\" r=\"10\" fill=\"#FFB347\"/><path d=\"M0 46Q34 24 70 44T120 36V70H0Z\" fill=\"#E9C58B\"/><path d=\"M0 58Q44 40 78 56T120 54V70H0Z\" fill=\"#D9A862\"/><path d=\"M92 58V28M92 46H83V37M92 42H101V33\" stroke=\"#3f7d4c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>"], ["מוזיאון", "בחופשה הייתי במוזיאון.", "<path fill=\"#CDEAF5\" d=\"M0 0H120V70H0Z\"/><path d=\"M60 6L106 26H14Z\" fill=\"#106095\"/><path d=\"M18 26H102V32H18Z\" fill=\"#D5D0CA\"/><path d=\"M24 32H96V58H24Z\" fill=\"#0B4A75\"/><g fill=\"#fff\"><path d=\"M24 32H33V58H24ZM42 32H51V58H42ZM69 32H78V58H69ZM87 32H96V58H87Z\"/></g><path d=\"M16 58H104V63H16ZM8 63H112V70H8Z\" fill=\"#D5D0CA\"/><circle cx=\"60\" cy=\"18\" r=\"4\" fill=\"#fff\"/>"]].map(([h,w,g])=>({h,w,g}));
+const BQ=[['איפה היית?',['הייתי בים','הייתי בהרים','הייתי בעיר','היינו בהכול כלול','נשארתי בבית']],['מה עשית?',['טיילתי הרבה','אכלתי המון','קראתי ספר','ביקרתי משפחה']],['איך היה?',['היה לי כיף','היה אש','היה לא משהו','היה על הפנים']],['למה?',null]];
+const TOP=[['אדיב','אדיבה','מדבר יפה, אומר תודה ובבקשה'],['נחמד','נחמדה','נעים להיות איתו'],['קשוב','קשובה','מקשיב באמת'],['סבלני','סבלנית','לא כועס מהר, נותן זמן'],['חם','חמה','מראה אהבה, נותן הרגשה טובה'],['נדיב','נדיבה','אוהב לתת לאחרים'],['אכפתי','אכפתית','חשוב לו מה קורה לאחרים']];
+const FORMS=['שם הפועל','יחיד','יחידה','רבים','רבות'];
+/* שורות הטבלה מהשיעור: [צורות], מה נתון, מה מבקשים, משפט, רמז, תיוג */
+const ROWS=[[['לומר','אומר','אומרת','אומרים','אומרות'],3,0,'אנשים ___ לו מה לעשות.','אנשים = רבים: ...ים','agr'],
+[['לחשוב','חושב','חושבת','חושבים','חושבות'],1,2,'היא ___ על האחרים.','היא = יחידה: ...ת','agr'],
+[['לעזור','עוזר','עוזרת','עוזרים','עוזרות'],2,0,'הוא מוכן ___ לאחרים.','אחרי "מוכן" בא שם פועל: ל...','inf'],
+[['לשמור','שומר','שומרת','שומרים','שומרות'],3,1,'אדם טוב ___ על הטבע.','אדם = יחיד, בלי סיומת','agr'],
+[['לדאוג','דואג','דואגת','דואגים','דואגות'],4,2,'היא ___ לבעלי החיים.','היא = יחידה: ...ת','agr'],
+[['לעשות','עושה','עושה','עושים','עושות'],0,4,'הן ___ דברים בשביל הקהילה.','הן = רבות: ...ות','agr'],
+[['לרצות','רוצה','רוצה','רוצים','רוצות'],1,3,'אנשים טובים ___ לעזור.','אנשים = רבים: ...ים','agr']];
+/* video/noam-maya: הסרטון. CUES: מתי מתחיל כל משפט, בשניות. סרטון אחר עם אותו פס קול יכול להחליף את הקובץ */
+const CUES=[0, 2.42, 6.48, 9.7, 10.81, 14.83, 17.95, 24.38, 29.31, 31.09, 36.81, 40.27];
+const DLG=[['noam','קראת את הבלוג של דורית?'],['ronit','כן. על השאלה "מיהו אדם טוב?". למה?'],['noam','כי היום אני מרגיש שאני לא אדם טוב.','sad'],['ronit','מה קרה?','sad'],['noam','דני ביקש ממני עזרה בעבודה, ואני צעקתי עליו.','think'],['ronit','אתה? אתה תמיד כל כך סבלני.','sad'],['noam','לא היום. הייתי עייף, ולא הקשבתי לו. קשה להיות טוב כל הזמן.','sad'],['ronit','נכון. אף אחד לא מושלם. בכל אדם יש גם טוב וגם רע.','sad'],['noam','אז מה עושים?','sad'],['ronit','אדם טוב הוא לא מי שאף פעם לא טועה. הוא מי שחושב על האחרים, ורוצה לתקן.'],['noam','אז כדי לתקן, אני צריך לדבר עם דני.'],['ronit','בדיוק. ואולי גם להביא לו קפה.','cup']];
+
+const RONIT='היי! בדיוק חזרתי מחופשה. היינו במלון הכול כלול ליד הים. ביום הראשון היה נהדר: אכלתי, שחיתי וטיילתי. ביום השני ירד גשם, והיה פחות נעים. אבל פגשתי שם אנשים ממש טובים. ואיך היה לכם?';
+const NT='אם אין לי זמן להתנדב, אני אדם פחות טוב? לא! מי שעוזר לאמא שלו בבית הוא גם אדם טוב.';
+/* תקציר במילים שלנו. הטקסט המלא נמצא במצגת, שקפים 4–6 */
+const BLOG='דורית שואלת: מיהו אדם טוב? לדעתה, הוא לא חושב רק על עצמו. הוא עושה דברים בשביל הקהילה, ועוזר כשמבקשים ממנו.|דורית עצמה לא מתנדבת: אין לה זמן, ולדעתה המדינה צריכה לטפל בזה. היא לא חושבת שזה עושה אותה אדם פחות טוב.|הקוראים ענו לה. קוראת אחת כתבה שאדם טוב עוזר גם כשלא מבקשים ממנו. קורא אחר כתב שאדם טוב שומר גם על הטבע ועל בעלי החיים.';
+/* ---------- השיעורים. לכל שאלה מזהה קבוע (qid), והחימום של שיעור 2 נשען עליו ---------- */
+const L={
+1:{t:'מיהו אדם טוב?',d:'שיעור 1',p:'חוזרים מהחופשה, קוראים, מקשיבים ועונים לדורית.',can:['לספר על חופשה לחבר ולמרצה','להסביר מיהו אדם: "הוא מי ש..."','לספר על התנדבות בהווה ובעבר','להגיד מה צריך לעשות: "כדי ל... צריך ל..."'],s:[
+ ST('חוזרים לחופשה',2,'בונים תשובה, ואז עונים למורה בעל פה',[
+  I('l1-trip',O('חבר שואל: למה חזרתם עייפים מהחופשה?',['חזרנו עייפים','כי','טיילנו','מטיילים','בהרים','כל יום'],'חזרנו עייפים כי טיילנו כל יום בהרים','past','החופשה כבר נגמרה, ולכן הפועל בעבר. אחרי "כי" באה הסיבה.'),{img:1,alt:['חזרנו עייפים כי טיילנו בהרים כל יום','חזרנו עייפים כי כל יום טיילנו בהרים','חזרנו עייפים כי בהרים טיילנו כל יום']}),
+  I('l1-compare',{k:'compare',w:[['לאן נסעתם בחופשה?','נסעתי לחוף.','נסעתי ל...'],['איך הרגשתם בחופשה, ולמה?','הרגשתי טוב, כי פגשתי חברים.','הרגשתי..., כי...']]})]),
+ ST('איך היה? היה אש!',2,'שפה שמתאימה לכולם, וסלנג',[
+  I('l1-ronit',V('ronit',RONIT,['מזג האוויר','האוכל במלון','האנשים במקום'],0,'הקשיבו: מה קרה ביום השני?'),{q:'מה היה פחות נעים בחופשה של מאיה?',pic:1}),
+  I('l1-style',{k:'style',cols:['מתאים לכולם','סלנג'],rows:[['היה טוב מאוד',['נהניתי מאוד','נהניתי מאוד.'],['היה אש!','היה אש!']],['לא טוב ולא רע',['היה בסדר','היה בסדר.'],['היה ככה־ככה','היה ככה ככה.']],['היה רע מאוד',['היה ממש לא טוב','היה ממש לא טוב.'],['היה על הפנים','היה על הפנים.']]]}),
+  I('l1-noam',H('noam','נועם, חבר טוב','איך תגידו את זה לנועם, <mark>בסלנג</mark>?',['נהניתי מאוד, תודה ששאלת.','היה אש!','היה על הפנים.'],1,0,'<b>היה אש</b> = היה מצוין, בסלנג. אומרים את זה לחברים ולמשפחה.','נכון, אפשר להגיד את זה גם לחבר. כאן מחפשים <b>סלנג</b>.','נו, איך היה בחופשה?')),
+  I('l1-david',H('david','המרצה שלכם','איך תגידו את זה למרצה, <mark>בלי להשתמש בסלנג</mark>?',['היה אש!','לא נהניתי.','נהניתי מאוד, תודה.'],2,0,'<b>נהניתי מאוד</b> מתאים לכל אחד: למרצה, במייל וגם לחברים.','זה לא ביטוי לא מנומס, אבל זה סלנג. כאן מחפשים ביטוי בלי סלנג.','איך הייתה החופשה?'))]),
+ ST('איזה אדם הוא אדם טוב?',2,'בוחרים מילים ומסבירים למה',[
+  I('l1-top',{k:'top'}),
+  I('l1-kashuv',C('חברה מספרת לכם שקשה לה בלימודים. מה יעשה אדם <mark>קשוב</mark>?',['ישאל: "ומה הכי קשה לך עכשיו?"','יגיד: "גם לי היה קשה פעם", ויספר על עצמו','ייתן לה כסף לקורס פרטי'],0,'vocab','קשוב = מי שמקשיב באמת. מי כאן רוצה לשמוע עוד?',{long:1,q:'איך זה נראה בחיים?',ok:'<b>קשוב</b> = מקשיב באמת, ורוצה להבין את האדם האחר.'})),
+  I('l1-nadiv',C('השכן תמיד נותן מהאוכל שלו לכולם.',['קשוב','סבלני','נדיב'],2,'vocab','הוא אוהב לתת.',{q:'איזו תכונה מתארת את השכן?',ok:'<b>נדיב</b> = מי שאוהב לתת.'}))]),
+ ST('הבלוג של דורית',2,'קוראים, ומבינים גם מה שלא כתוב',[
+  I('l1-blog',{k:'tf',tag:'read',read:1,q:'מה דורית חושבת?',p:'אפשר לקרוא ולחזור לטקסט. התשובה לא תמיד כתובה במילים האלה',cats:['נכון','לא נכון'],ok:'קראתם, והבנתם גם מה שלא כתוב במפורש.',w:[
+   ['דורית תסכים עם המשפט: "מי שלא מתנדב הוא לא אדם טוב".',1,'היא לא מתנדבת, ולא חושבת שהיא אדם פחות טוב.'],
+   ['הקוראת מצפה מאדם טוב שיעשה יותר ממה שדורית מצפה ממנו.',0,'לפי דורית, הוא עוזר כשמבקשים ממנו. לפי הקוראת, הוא עוזר גם כשלא מבקשים.'],
+   ['לדעת דורית, להתנדב זה התפקיד של כל אדם, ולא של המדינה.',1,'להפך. היא כתבה שזה התפקיד של המדינה.'],
+   ['לפי אחד הקוראים, מי שממחזר עושה דבר טוב.',0,'מי שממחזר שומר על הטבע.']]}),
+  I('l1-sort',{k:'tf',tag:'pos',q:'איזו מילה זאת?',p:'מסתכלים על המילה בתוך המשפט',cats:['שם עצם','פועל','שם פועל','שם תואר'],ok:'<b>עזרה, עוזר, לעזור</b>: שורש אחד, ע.ז.ר, ושלושה תפקידים במשפט.',w:[
+   ['הוא <mark>עוזר</mark> לשכנים כל שבוע.',1,'המילה מראה מה הוא עושה, בזמן הווה.'],
+   ['היא ביקשה <mark>עזרה</mark>.',0,'זה שם של דבר. אפשר להוסיף לו ה: העזרה.'],
+   ['הוא מוכן <mark>לעזור</mark>.',2,'שם הפועל הוא הצורה של הפועל במילון. הוא לא מראה מי עושה ומתי, והוא מתחיל ב־ל.'],
+   ['אנשים <mark>אופטימיים</mark> רואים דברים יפים.',3,'המילה מתארת את האנשים, ומתאימה להם: רבים.'],
+   ['דורית לא <mark>חושבת</mark> רק על עצמה.',1,'המילה מראה מה היא עושה, בזמן הווה.']]})]),
+ ST('קשה להיות מושלם',3,'סרטון: נועם ומאיה מדברים בעבודה',[
+  I('l1-prep',{k:'words',t:'לפני הסרטון',p:'שש מילים שתשמעו בשיחה',gen:1,open:1,btn:'לסרטון',w:[
+   ['לבקש עזרה','להגיד: "אתם יכולים לעזור לי?"','ביקש'],['לצעוק על מישהו','לדבר אליו בקול חזק, בדרך כלל מתוך כעס','צעקתי עליו'],['להקשיב למישהו','לשמוע ולשים לב למה שהוא אומר','הקשבתי לו'],['לטעות','לעשות משהו לא נכון','טועה'],['לתקן','לשנות או לשפר משהו אחרי טעות','לתקן'],['מושלם, מושלמת','בלי שום טעות','מושלם']].map(([w,x,f])=>W(w,x+(f&&!w.startsWith(f)?`<br><span class="heard">בסרטון: <b>${f}</b></span>`:''),w.includes(', ')?two(...w.split(', ')):w))}),
+  I('l1-scene',{k:'scene'}),
+  I('l1-why',C('נועם חושב שהיום הוא לא אדם טוב.',['הוא צעק על דני ולא הקשיב לו','הוא שכח שדני ביקש עזרה','דני צעק עליו בעבודה'],0,'listen','דני ביקש עזרה. איך נועם ענה לו?',{q:'למה הוא חושב כך?',ok:'דני ביקש עזרה, ונועם <b>צעק עליו ולא הקשיב לו</b>.'})),
+  I('l1-agree',C('דורית לא מתנדבת. נועם צעק על דני. מה הרעיון המשותף?',['מי שלא עוזר לכולם הוא אדם רע','אפשר להיות אדם טוב גם בלי להיות מושלם','אדם טוב עוזר רק כשיש לו זמן'],1,'listen','מאיה אומרת לנועם: אף אחד לא...',{read:1,q:'במה דורית ומאיה מסכימות?',ok:'<b>אפשר להיות אדם טוב גם בלי להיות מושלם.</b> ומה אתם חושבים?'}))],{end:'a'}),
+ ST('פעלים ושמות תואר',2,'הטבלה מהשיעור עוזרת להשלים משפטים',[
+  I('l1-grid',{k:'grid',tag:'agr'}),
+  I('l1-adj',BK('איזה שם תואר חסר?','vocab',[
+   ['דנה קיבלה את העבודה שרצתה, והיא לא מפסיקה לחייך. היא ___.','שמחה',{'אופטימית':'אולי היא גם אופטימית. כאן מתואר מה היא מרגישה עכשיו.'}],
+   ['אנחנו אוכלים במסעדה הזאת רק ביום הולדת, כי היא ___.','יקרה'],
+   ['גם כשקשה, סבתא אומרת: מחר יהיה טוב יותר. היא ___.','אופטימית',{'שמחה':'אולי. אבל מה היא חושבת על העתיד?'}],
+   ['אין למשפחה הזאת כסף לשכר דירה. היא משפחה ___.','ענייה'],
+   ['הרכב התקלקל, ואיחרתי לעבודה. זאת הייתה התחלה ___ של היום.','רעה']],'כל המילים בנקבה. לכן מחפשים רק את המשמעות.',{ok:'כאן כל המילים בנקבה. ובזכר: שמח, יקר, אופטימי, עני, רע.'}))]),
+ ST('הוא מי ש..., התנדבתי, כדי ל...',3,'שולפים מהזיכרון ומספרים על התנדבות',[
+  I('l1-mitnadev',T('מי שעובד בלי לקבל כסף, כדי לעזור לקהילה. <b>מה הוא עושה?</b>','הוא ___ בקהילה','מתנדב','vocab','פועל בהווה, בניין התפעל: מת...',['עובד בהתנדבות']),{soft:{'שמתנדב':'כמעט. אחרי "הוא" בא הפועל לבד, בלי ש. "מי <b>שמתנדב</b>", אבל "הוא <b>___</b>".','נדיב':'<b>נכון, הוא גם נדיב!</b> נדיב אומר <b>איך הוא</b>. כאן מחפשים <b>מה הוא עושה</b>. זה אותו שורש: נ.ד.ב.','טוב':'נכון, אבל מחפשים פועל: מה הוא עושה?','עוזר':'נכון, הוא עוזר. יש פועל מדויק יותר, כשעובדים בלי כסף.','פועל':'נכון, הוא פועל בשביל הקהילה. יש פועל מדויק יותר, כשעובדים בלי כסף.','תורם':'קרוב! תורם נותן כסף או דברים. כאן הוא נותן מהזמן שלו.'}}),
+  I('l1-mishe',O('מיהו אדם טוב?',['אדם טוב','הוא','מי','שחושב','חושב','על אחרים'],'אדם טוב הוא מי שחושב על אחרים','mishe','אחרי "מי" הפועל צריך ש: מי ש+חושב.'),{alt:['מי שחושב על אחרים הוא אדם טוב']}),
+  I('l1-past1',T('מאיה שואלת: איפה התנדבת בשנה שעברה?','בשנה שעברה אני ___ בבית חולים.','התנדבתי','past','אני, בעבר: הת...תי')),
+  I('l1-now',C('ברגע זה שתי החברות שלי ___ בבית החולים. הן יחזרו הביתה בערב.',['התנדבו','מתנדבים','מתנדבות'],2,'agr','"ברגע זה" = הווה. ומי? שתי חברות.',{q:'איפה החברות שלכם עכשיו?',ok:'<b>מתנדבות</b>: זמן הווה, רבות.'})),
+  I('l1-chain',{k:'chain',tag:'inf',r:'צריך ללמוד'})]),
+ ST('התגובה שלי',2,'מדברים 20 שניות ועונים לדורית',[
+  I('l1-speak',{k:'speak',id:1,q:'מיהו אדם טוב, לדעתכם?',sub:'שלושה או ארבעה משפטים, בלי לקרוא',steps:['אדם טוב הוא מי ש...','דוגמה: אדם אחד שאתם מכירים','למה דווקא הוא או היא? כי...','כדי לעזור לאחרים, צריך ל...'],model:'אדם טוב הוא מי שמקשיב. השכנה שלי תמיד שואלת מה שלומי, והיא באמת מחכה לתשובה. בחרתי בה כי היא עושה את זה גם כשהיא ממהרת. כדי לעזור לאחרים, צריך לפעמים רק להקשיב להם.',use:['אמרתי "הוא מי ש..."','נתתי דוגמה','הסברתי למה','אמרתי "כדי ל... צריך ל..."']})])]},
+2:{t:'אנשים טובים',d:'שיעור 2',p:'בוחרים התנדבות, מתרגלים מתי אומרים כדי ומתי בשביל, ומספרים על אדם טוב.',can:['לבחור התנדבות ולהסביר: יותר טוב, פחות טוב','לתאר: חברתי, משמעותי, חווייתי, פורמלי, משלים','להגיד למה: כדי, בשביל, כדי ש, במטרה ל...','לספר על מישהו שעזר לי'],s:[
+ ST('חימום אישי',1,'שלושה דברים משיעור 1 ששווה לחזור עליהם','warm'),
+ ST('הודעה מהמתנ"ס',3,'מקשיבים לטלי ומתאימים התנדבות לאנשים',[
+  I('l2-days',V('tali',tali,['פעם בשבוע','פעמיים בשבוע','כל יום'],1,'באילו ימים הסיוע בשיעורי הבית?'),{q:'כמה פעמים בשבוע צריך להגיע כדי לעזור לילדים בשיעורי הבית?'}),
+  I('l2-yoni',V('tali',tali,['סיוע בשיעורי בית','חוג גיטרה','שתי הפעילויות מתאימות'],1,'מתי הוא פנוי? ומתי כל פעילות?'),{q:'יוני מנגן בגיטרה. הוא עובד כל יום עד שש, ופנוי רק בערב. איזו פעילות יותר טובה בשבילו?'}),
+  I('l2-help',BK('עזרה, סיוע, תמיכה, מתנ"ס','vocab',[
+   ['"סליחה, אני צריכה ___ עם המזוודה."','עזרה',{'סיוע':'נכון, ורשמי מאוד. ברחוב אומרים בדרך כלל: עזרה.','תמיכה':'תמיכה היא בדרך כלל רגשית, או לאורך זמן. כאן צריך משהו קצר ומעשי.'},['סיוע']],
+   ['באתר של העירייה: "___ למשפחות בתשלום שכר דירה".','סיוע',{'עזרה':'נכון. באתר רשמי כותבים הרבה פעמים: סיוע.','תמיכה':'נכון. גם "תמיכה" מתאימה, וגם "סיוע".'},['עזרה','תמיכה']],
+   ['היה לי קשה, והחברים הקשיבו לי. הרגשתי את ה___ שלהם.','תמיכה',{'עזרה':'נכון. "תמיכה" מדגישה יותר את הרגש.','סיוע':'סיוע הוא מעשי ורשמי. כאן מדובר ברגש.'},['עזרה']],
+   ['חוג הגיטרה הוא ב___ של השכונה.','מתנ"ס']],'מי מדבר, ואיפה? ברחוב, באתר רשמי או בין חברים.',{reuse:1,p:'בחלק מהמשפטים יש יותר מתשובה אחת. אפשר להשתמש במילה שוב',ok:'<b>עזרה</b>: המילה הרגילה. <b>סיוע</b>: רשמית ומעשית. <b>תמיכה</b>: גם רגשית.'})),
+  I('l2-better',{k:'speak',id:3,q:'מה מתאים לדנה?',sub:'דנה מנגנת בגיטרה כבר עשר שנים ואוהבת לעבוד עם בני נוער. בימי רביעי היא עובדת עד הערב. משאירים לה הודעה קולית',steps:['לדעתי, ... יותר טוב בשבילך','... פחות טוב בשבילך','כי...'],model:'היי דנה! לדעתי, חוג הגיטרה יותר טוב בשבילך, כי את מנגנת ואוהבת לעבוד עם בני נוער. הסיוע בשיעורי בית פחות טוב בשבילך, כי את עובדת בימי רביעי.',use:['אמרתי "יותר טוב"','אמרתי "פחות טוב"','הסברתי למה: כי...','דיברתי אל דנה: את, בשבילך']})]),
+ ST('מילים חדשות, צורה נכונה',2,'בוחרים לפי המצב, ומתאימים למי שמדברים עליו',[
+  I('l2-adj5',BK('חמישה שמות תואר','vocab',[
+   ['אחרי הפגישה עם המורה הזאת בחרתי מקצוע. זה היה יום ___ בחיים שלי.','משמעותי',{'חווייתי':'אפשר להגיד את זה על יום מלא רגשות. כאן חשוב שהיום שינה את החיים.'}],
+   ['לא ישבנו באוטובוס. טיפסנו, שרנו ובישלנו על האש. זה היה טיול ___!','חווייתי',{'משמעותי':'אפשרי. אבל המשפט מספר מה עשו והרגישו בטיול.','חברתי':'אפשרי. אבל המשפט מספר מה עשו והרגישו בטיול.'}],
+   ['כל יום שלישי יש במתנ"ס מפגש ___: שותים קפה ומכירים אנשים חדשים.','חברתי',{'משמעותי':'אולי. אבל מה המטרה של המפגש?','חווייתי':'אולי. אבל מה המטרה של המפגש?'}],
+   ['הבנק לא הסכים לקבל הודעה בוואטסאפ. הוא ביקש מכתב ___.','פורמלי'],
+   ['דני כבר מדריך. עכשיו הוא לומד בקורס ___, רק כדי ללמוד את מה שחסר לו.','משלים']],'כל המילים בזכר יחיד. לכן מחפשים רק את המשמעות.')),
+  I('l2-fem',T('המתנ"ס מחפש רעיונות. שם התואר: חווייתי','אנחנו רוצים <mark>פעילויות</mark> ___ לילדים.','חווייתיות','agr','פעילויות = רבות: ...יות',['חוויתיות'])),
+  I('l2-recycle1',C('השכנה שלי ___ כל בקבוק, גם כשהיא ממהרת.',['מחזרת','ממחזר','ממחזרת'],2,'agr','שתי מ בהתחלה, ו־ת בסוף. "מחזר" הוא מי שמחפש אהבה!',{ok:'<b>היא ממחזרת.</b>'})),
+  I('l2-recycle2',T('השכנה: "ומה עשיתם עם הבקבוקים מהמסיבה?"','אתמול אנחנו ___ את כולם.','מיחזרנו','past','למחזר בעבר, אנחנו: מ...נו. רק מ אחת בהתחלה.'),{alt:['מחזרנו']})]),
+ ST('כדי או בשביל?',2,'בספרדית אומרים para. בעברית בוחרים',[
+  I('l2-para',BK('para = כדי, בשביל או כדי ש?','para',[
+   ['קניתי כדורים ___ שרה.','בשביל'],
+   ['הוא לומד עברית ___ לדבר עם סבתא.','כדי',{'בשביל':'נכון, ככה מדברים היום. בכתיבה, ובשיעור שלנו, מעדיפים: כדי לדבר.'},['בשביל']],
+   ['המורה מסבירה שוב, ___כולם יבינו.','כדי ש']],'מה בא אחרי החסר: אדם, שם פועל (לדבר) או משפט שלם (כולם יבינו)?',{reuse:1,p:'אפשר להשתמש במילה שוב',ok:'<b>בשביל</b> + אדם או דבר. <b>כדי</b> + שם פועל. <b>כדי ש</b> + משפט שלם.'})),
+  I('l2-purpose',BK('איזו מילת תכלית מתאימה?','para',[
+   ['תרמנו כסף ___ הילדים החולים.','למען'],
+   ['נוסעים לאט ___ למנוע תאונות.','על מנת',{},['במטרה']],
+   ['המתנ"ס פתח חוג חדש ___ לעזור לבני נוער.','במטרה',{},['על מנת']]],'מה בא אחרי החסר: אנשים או שם פועל (ל...)?',{ok:'<b>למען</b> באה לפני אנשים או ערך, כמו "בשביל". <b>על מנת</b> ו<b>במטרה</b> באות לפני שם פועל, וכאן אפשר להחליף ביניהן. שתיהן רשמיות יותר מ"כדי".'})),
+  I('l2-who',O('שואלים על התרופות',['בשביל','מי','התרופות','כדי'],'בשביל מי התרופות','para','שואלים על אדם: בשביל מי...'),{alt:['התרופות בשביל מי'],altNote:' שואלים ככה בדיבור. הסדר הרגיל: <b>בשביל מי התרופות?</b>',end:'?'})]),
+ ST('עונים לנועם',3,'קוראים תגובה, מסכימים או לא, ומסבירים',[I('l2-write',{k:'write'})]),
+ ST('האנשים הטובים שלי',3,'מהשיר לסיפור שלכם',[
+  I('l2-song',BK('מהשיר לחיים','vocab',[
+   ['כשהגעתי לעיר לא הכרתי אף אחד. שכן אחד עזר לי למצוא עבודה. הוא ___.','בנה לי גשר'],
+   ['הייתי עצוב מאוד. חברה אמרה לי: עוד יהיה טוב. היא ___.','הצביעה אל האופק'],
+   ['סבא סיפר לי איך המשפחה שלנו חיה לפני מאה שנה. הוא ___.','נתן לי ספר עתיק']],'גשר עוזר לעבור קושי. אופק הוא תקווה. ומה יש בספר עתיק?',{p:'איזה דימוי מהשיר מתאים לכל סיפור?'})),
+  I('l2-speak',{k:'speak',id:2,q:'מי עזר לכם בדרך?',sub:'מספרים על אדם טוב אחד, ב־4 משפטים',steps:['מי זה, ומתי זה היה','מה קרה לכם','מה הוא או היא עשו','למה זה היה משמעותי'],model:'כשהגעתי לעיר חדשה לא הכרתי אף אחד. שכן אחד הזמין אותי לארוחת ערב. הוא עשה את זה כדי שאני ארגיש בבית. בשבילי זה היה משמעותי מאוד.',use:['סיפרתי בעבר','אמרתי כדי או בשביל','השתמשתי בשם תואר חדש','הסברתי למה זה חשוב']})])]}};
+const RPOST='אדם טוב הוא לא מי שמדבר יפה. אדם טוב הוא מי שעוזר, גם כשאף אחד לא רואה.';
+/* חימום: שאלות קבועות למי שלא טעה. כולן קיימות בשיעור 1 */
+const WARM=['l1-past1','l1-mishe','l1-now'];
+const byId=id=>L[1].s.flatMap(s=>s.items).find(x=>x.qid===id);
+/* טעות בתוך תרגיל מרוכז (טבלה, בנק מילים, מיון) חוזרת כשאלה אחת קצרה */
+function single(id,sub){const x=byId(id);if(!x||x.tag==='listen')return null;const base={qid:id,sub,tag:x.tag};
+ if(/^(pick|type|order)$/.test(x.k))return {...x};
+ if(x.k==='bank'&&x.w[sub]){const a=x.w[sub][1],o=[a,...x.w.map(y=>y[1]).filter(y=>y!==a).slice(sub%2,sub%2+2)].sort();return {...base,k:'pick',s:x.w[sub][0],o,r:o.indexOf(a),hint:x.hint,ok:'<b>'+a+'</b>'}}
+ if(x.k==='tf'&&x.w[sub]){const [s,r,ok]=x.w[sub];return {...base,k:'pick',q:x.q,s,o:x.cats,r,hint:ok,ok,read:x.read}}
+ if(x.k==='grid'&&sub){const [a,b]=sub.split('-').map(Number),f=ROWS[a][0],o=[...new Set(f)],w=f[b];return {...base,k:'pick',q:'מה הצורה הנכונה?',s:b?`${['','הוא','היא','הם','הן'][b]} ___ <span class="small">(${f[0]})</span>`:`${f[1]}, ${f[2]}, ${f[3]}: מה שם הפועל?`,o,r:o.indexOf(w),hint:b?'מחפשים: '+FORMS[b]:'שם פועל: ל...',ok:'<b>'+w+'</b>'}}
+ return null}
+const gen=s=>typeof s==='string'?s.replace(/\{(.*?)\|(.*?)\}/g,(_,m,f)=>st.g==='f'?f:m):s;
+/* ---------- מצב ---------- */
+/* מצב בדיקה ליוצר. לפני שמעבירים לסטודנטים: REVIEW_DEFAULT=false. אחרי זה נכנסים אליו רק עם review בסוף הכתובת */
+const REVIEW_DEFAULT=true;let REVIEW=/review/.test(location.hash)||(REVIEW_DEFAULT&&(()=>{try{return sessionStorage.getItem('hh-rev')!=='0'}catch(e){return true}})());
+const setReview=v=>{REVIEW=v;try{sessionStorage.setItem('hh-rev',v?'1':'0')}catch(e){}};
+const revBar=()=>REVIEW||REVIEW_DEFAULT?`<div class="rev"><span><b>${REVIEW?'מצב בדיקה':'תצוגת סטודנט'}</b> ${REVIEW?'הכול פתוח, ויש דילוג. סטודנטים לא יראו את זה.':'השלבים נפתחים לפי הסדר.'}</span><button id="rvb">${REVIEW?'לראות כמו סטודנט':'חזרה למצב בדיקה'}</button></div>`:''
+const KEY='hh-uh-7';let st={name:'',g:'',open:0,done:{1:0,2:0},err:[],log:{},posts:[],self:{},card:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)st=Object.assign(st,s);else{const o=JSON.parse(localStorage.getItem('hh-uh-6'));if(o)['name','g','rate','vol','fx','kb'].forEach(k=>{if(o[k]!=null)st[k]=o[k]})}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const takes={};let run=null,teach=2,sel=null,timer=0;
+
+/* ---------- קול ---------- */
+let tts=null,hv=null,fv=null,playing=0,clip=null;
+/* הקלטות אמיתיות: תחילת הטקסט -> קובץ. מה שאין לו הקלטה נקרא בקול אוטומטי */
+/* stops: סוף כל משפט בשניות. בקצב של הצב עוצרים שם לרגע */
+const CLIPS={'היי! בדיוק חזרתי':{src:'audio/maya-vacation.mp3',stops:[2.1,4.6,6.75,9.1,12.6,15.15]},
+"בחופשה הייתי בחוף הים.":{src:'audio/w01.mp3'},
+"בחופשה הייתי בהרים.":{src:'audio/w02.mp3'},
+"בחופשה הייתי בעיר גדולה.":{src:'audio/w03.mp3'},
+"נסעתי לחוף.":{src:'audio/w04.mp3'},
+"טיילתי בעיר.":{src:'audio/w05.mp3'},
+"אהבתי את הים.":{src:'audio/w06.mp3'},
+"לא אהבתי את החום.":{src:'audio/w07.mp3'},
+"אכלתי דגים.":{src:'audio/w08.mp3'},
+"שתיתי קפה קר.":{src:'audio/w09.mp3'},
+"ביקרתי במוזיאון.":{src:'audio/w10.mp3'},
+"הרגשתי טוב, כי פגשתי חברים.":{src:'audio/w11.mp3'},
+"הים היה נהדר.":{src:'audio/w12.mp3'},
+"היה לי כיף עם החברים.":{src:'audio/w13.mp3'},
+"האוכל היה לא משהו.":{src:'audio/w14.mp3'},
+"להתנדב":{src:'audio/w15.mp3'},
+"קהילה":{src:'audio/w16.mp3'},
+"אופטימי, אופטימית":{src:'audio/w17.mp3'},
+"עני, ענייה":{src:'audio/w18.mp3'},
+"יקר, יקרה":{src:'audio/w19.mp3'},
+"לדאוג למישהו":{src:'audio/w20.mp3'},
+"הוא מי שעוזר":{src:'audio/w21.mp3'},
+"כדי לעזור":{src:'audio/w22.mp3'},
+"מתנס":{src:'audio/w23.mp3'},
+"סיוע":{src:'audio/w24.mp3'},
+"תמיכה":{src:'audio/w25.mp3'},
+"למחזר":{src:'audio/w26.mp3'},
+"משמעותי, משמעותית":{src:'audio/w27.mp3'},
+"חוויתי, חוויתית":{src:'audio/w28.mp3'},
+"משלים, משלימה":{src:'audio/w29.mp3'},
+"על מנת לעזור":{src:'audio/w30.mp3'},
+"למען הקהילה":{src:'audio/w31.mp3'},
+"בחופשה הייתי במלון.":{src:'audio/w32.mp3'},
+"בחופשה הייתי בפארק.":{src:'audio/w33.mp3'},
+"בחופשה הייתי ביער.":{src:'audio/w34.mp3'},
+"בחופשה הייתי במדבר.":{src:'audio/w35.mp3'},
+"בחופשה הייתי במוזיאון.":{src:'audio/w36.mp3'},
+"לאן נסעתם בחופשה?":{src:'audio/w37.mp3'},
+"מה אהבתם בחופשה?":{src:'audio/w38.mp3'},
+"איך הרגשתם בחופשה, ולמה?":{src:'audio/w39.mp3'},
+"היה אש!":{src:'audio/s1.mp3'},
+"היה על הפנים.":{src:'audio/s2.mp3'},
+"היה ככה ככה.":{src:'audio/s3.mp3'},
+"היה לי כיף.":{src:'audio/s4.mp3'},
+"נהניתי מאוד.":{src:'audio/s5.mp3'},
+"היה לי ממש כיף, סבתא!":{src:'audio/s6.mp3'},
+"נהניתי מאוד, תודה.":{src:'audio/s7.mp3'},
+"קראת את הבלוג של דורית?":{src:'audio/n1b.mp3'},
+"כי היום אני מרגיש שאני לא אדם טוב.":{src:'audio/n2.mp3'},
+"דני ביקש ממני עזרה בעבודה, ואני צעקתי עליו.":{src:'audio/n3.mp3'},
+"לא היום. הייתי עייף, ולא הקשבתי לו. קשה להיות טוב כל הזמן.":{src:'audio/n4.mp3'},
+"אז מה עושים?":{src:'audio/n5.mp3'},
+"אז כדי לתקן, אני צריך לדבר עם דני.":{src:'audio/n6.mp3'},
+"כן. על השאלה \"מיהו אדם טוב?\". למה?":{src:'audio/r1.mp3'},
+"מה קרה?":{src:'audio/r2.mp3'},
+"אתה? אתה תמיד כל כך סבלני.":{src:'audio/r3.mp3'},
+"נכון. אף אחד לא מושלם. בכל אדם יש גם טוב וגם רע.":{src:'audio/r4.mp3'},
+"אדם טוב הוא לא מי שאף פעם לא טועה. הוא מי שחושב על האחרים, ורוצה לתקן.":{src:'audio/r5.mp3'},
+"בדיוק. ואולי גם להביא לו קפה.":{src:'audio/r6.mp3'},
+"לא נהניתי.":{src:'audio/p5.mp3'},
+"אדיב, אדיבה":{src:'audio/p7.mp3'},
+"נחמד, נחמדה":{src:'audio/p8.mp3'},
+"קשוב, קשובה":{src:'audio/p9.mp3'},
+"סבלני, סבלנית":{src:'audio/p10.mp3'},
+"חם, חמה":{src:'audio/p11.mp3'},
+"נדיב, נדיבה":{src:'audio/p12.mp3'},
+"אכפתי, אכפתית":{src:'audio/p13.mp3'},
+"המורה מסבירה שוב ושוב, ולא כועסת.":{src:'audio/p15.mp3'},
+"השכן תמיד נותן מהאוכל שלו לכולם.":{src:'audio/p16.mp3'},
+"היה בסדר.":{src:'audio/b1.mp3'},
+"היה ממש לא טוב.":{src:'audio/b2.mp3'},
+"לבקש עזרה":{src:'audio/b3.mp3'},
+"לצעוק על מישהו":{src:'audio/b4.mp3'},
+"להקשיב למישהו":{src:'audio/b5.mp3'},
+"לטעות":{src:'audio/b6.mp3'},
+"לתקן":{src:'audio/b7.mp3'},
+"מושלם, מושלמת":{src:'audio/b8.mp3'},
+"שלום, מדברת טלי מהמתנ":{src:'audio/tali.mp3',stops:[2.45,5.1,6.3,11.1,12.26,15.48,17.7]},
+"נו, איך היה בחופשה?":{src:'audio/m1.mp3'},
+"אם אין לי זמן להתנדב, אני אדם פחות טוב?":{src:'audio/m2.mp3',stops:[1.65,3.2,4.1]}};const crate=v=>v<.7?.65:v;const FEM=/ronit|maya|savta|tali/;
+const voices=()=>{try{const he=speechSynthesis.getVoices().filter(v=>/^(he|iw)/i.test(v.lang));fv=he.find(v=>/carmit|hila|google/i.test(v.name))||he.find(v=>!/asaf|avri/i.test(v.name))||null;hv=he.find(v=>/asaf|avri/i.test(v.name))||he[0]||null}catch(e){}};voices();try{speechSynthesis.onvoiceschanged=voices}catch(e){}
+let cur=null,actx=null;const AU=new Audio();AU.preload='auto';
+const load=src=>{AU.onended=AU.onpause=AU.onerror=null;AU.pause();AU.src=src;return AU};
+const R=()=>[.55,1,1.25].includes(st.rate)?st.rate:st.rate<1?.55:st.rate>1?1.25:1,VO=()=>st.vol==null?1:st.vol;
+const keyOf=t=>CLIPS[t]?t:Object.keys(CLIPS).find(k=>k.length>12&&t.startsWith(k));
+const srcOf=(t,who)=>keyOf(t)?'clip':FEM.test(who)&&fv?'local':tts?'tts':hv?'local':'none';
+/* צלילי משוב: שני צלילים עולים לתשובה נכונה, צליל נמוך ורך לתשובה לא נכונה */
+let fxN=0;const fx=ok=>{fxN++;if(st.fx===0)return;try{actx=actx||new (window.AudioContext||webkitAudioContext)();actx.resume();const t=actx.currentTime,g=.22*VO();(ok?[[659,0,.16],[988,.11,.38]]:[[233,0,.16],[185,.12,.26]]).forEach(([f,d,l])=>{const o=actx.createOscillator(),v=actx.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(ok?g:g*.8,t+d+.015);v.gain.exponentialRampToValueAtTime(.0008,t+d+l);o.connect(v);v.connect(actx.destination);o.start(t+d);o.stop(t+d+l+.03)})}catch(e){}};
+const tap=k=>{if(st.fx===0)return;try{actx=actx||new (window.AudioContext||webkitAudioContext)();actx.resume();const t=actx.currentTime,g=.1*VO();({tap:[[520,0,.07]],key:[[760,0,.035]],open:[[440,0,.09],[587,.07,.1],[784,.14,.2]],next:[[494,0,.07],[659,.06,.12]]})[k].forEach(([f,d,l])=>{const o=actx.createOscillator(),v=actx.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(k==='key'?g*.6:g,t+d+.008);v.gain.exponentialRampToValueAtTime(.0008,t+d+l);o.connect(v);v.connect(actx.destination);o.start(t+d);o.stop(t+d+l+.03)})}catch(e){}};
+/* לא מוסיפים צליל ללחצני השמעה והקלטה, ולא לתשובות שיש להן כבר צליל נכון או לא נכון */
+document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.matches('.play,.rec,#rw,#fxb,.sty button,.tr button'))return;const n=fxN;
+ const k=b.matches('.lc,.sc,#go,#pn')?'open':b.matches('#next,#nx,#ps,#ok,#jx,#jp,#exit,#bk0,#home')?'next':b.closest('.kb')?'key':'tap';setTimeout(()=>{if(fxN===n)tap(k)},0)},true);
+const setVol=(a,v)=>{if(a.gain){a.gain.gain.value=v;return}a.volume=v;if(Math.abs(a.volume-v)>.01){try{actx=actx||new (window.AudioContext||webkitAudioContext)();actx.resume();const g=actx.createGain();actx.createMediaElementSource(a).connect(g);g.connect(actx.destination);g.gain.value=v;a.gain=g}catch(e){}}};
+const hush=()=>{const f=$('vd');if(f&&!f.paused&&!(event&&event.target===f&&event.type==='play'))f.pause();playing++;if(cur){const b=cur.btn;cur=null;b&&mark(b,0)}if(clip){clip.onended=null;clip.pause();clip=null}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
+const mark=(b,on)=>{b.classList.toggle('on',!!on);if(b.dataset.t)b.textContent=on?'עצירה':b.dataset.t};
+async function say(text,who,slow,btn,fail){hush();const id=playing,rate=slow?.7:R(),me=cur={btn,text,kind:srcOf(text,who),paused:0};btn&&mark(btn,1);
+ const end=()=>{if(cur===me){cur=null;btn&&mark(btn,0)}};
+ const parts=rate<.7?text.match(/[^.!?:,]+[.!?:,]*/g).map(x=>x.trim()).filter(Boolean):[text];
+ const each=async f=>{for(const x of parts){if(id!==playing)return;while(me.paused&&id===playing)await wait(120);if(id!==playing)return;await f(x);if(parts.length>1)await wait(550)}};
+ const one=t=>new Promise((ok,no)=>{const v=FEM.test(who)?fv||hv:hv;if(!v)return no();me.kind='local';const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.voice=v;u.rate=rate;u.volume=VO();u.onend=ok;u.onerror=no;speechSynthesis.speak(u)});const local=()=>each(one);
+ try{if(me.kind==='clip'){const c=CLIPS[keyOf(me.text)],a=clip=load(c.src);a.preservesPitch=true;a.playbackRate=crate(rate);let last=0;const iv=setInterval(()=>{if(clip!==a||id!==playing)return clearInterval(iv);const t=a.currentTime;if(R()<.7&&(c.stops||[]).some(s=>last<s&&t>=s)&&!a.paused){a.pause();setTimeout(()=>{if(clip===a&&id===playing&&!me.paused)a.play().catch(()=>{})},600)}last=t},30);setVol(a,VO());const fin=new Promise(ok=>a.onended=ok);try{await a.play();await fin;return end()}catch(e){if(id!==playing)return;clip=null}}
+  if(me.kind==='local')await local();else if(tts){try{me.kind='tts';await each(t=>tts.speak(t,{voice:(P[who]||P.erez).v,rate:Math.max(.7,rate),language:'he'}))}catch(e){if(id!==playing)return;await local()}}else await local()}
+ catch(e){if(id===playing)fail&&fail()}end()}
+/* נגן: ניגון ועצירה, מהתחלה, מהירות ועוצמה. ההעדפות נשמרות לכל ההקלטות */
+const SLOW=.55;
+const SP=[[SLOW,'לאט','צב',`<path d="M13 31Q15 12 33 12T53 31Z" fill="#5FA36A"/><path d="M24 30L28 19H38L42 30M28 19L24 14M38 19L43 15" fill="none" stroke="#2f6b3c" stroke-width="2.4"/><path d="M10 31H55Q56 36 50 36H15Q10 36 10 31Z" fill="#3f7d4c"/><path d="M17 35H25V42H17ZM41 35H49V42H41Z" fill="#8CC58F"/><path d="M13 33Q9 22 4 21Q-1 22 1 28Q3 33 13 35Z" fill="#8CC58F"/><circle cx="4.5" cy="25" r="1.6" fill="#16211D"/><path d="M54 33L61 36L54 36Z" fill="#8CC58F"/>`],
+[1,'רגיל','חתול',`<path d="M50 26Q62 24 58 10" fill="none" stroke="#F09A3E" stroke-width="5" stroke-linecap="round"/><path d="M14 22Q32 16 50 22Q55 25 53 33H16Z" fill="#F09A3E"/><path d="M18 31H24V43H18ZM28 31H33V43H28ZM40 31H45V43H40ZM48 30H53V43H48Z" fill="#E08427"/><path d="M4 20L5 7L12 12H17L24 7L24 20Q23 28 14 28T4 20Z" fill="#F09A3E"/><circle cx="10" cy="18" r="1.7" fill="#16211D"/><circle cx="18" cy="18" r="1.7" fill="#16211D"/><path d="M12.5 21.5H15.5L14 23.4Z" fill="#b0446a"/><path d="M33 19V25M40 20V26" stroke="#c96f1b" stroke-width="2.4" stroke-linecap="round"/>`],
+[1.25,'מהר','ארנב',`<path d="M16 15Q19 0 25 2T21 18ZM21 17Q28 3 33 7T26 20Z" fill="#CFC4B8"/><path d="M19 14Q21 5 24 5T21 15Z" fill="#FF9DC0"/><path d="M22 24Q36 15 50 23Q59 30 52 37Q38 40 24 35Z" fill="#CFC4B8"/><circle cx="55" cy="24" r="5" fill="#fff" stroke="#CFC4B8"/><path d="M5 22Q8 12 18 13T27 24Q22 32 13 30T5 22Z" fill="#DDD4C9"/><circle cx="13" cy="20" r="1.8" fill="#16211D"/><circle cx="5.5" cy="23" r="1.7" fill="#b0446a"/><path d="M23 32L9 39L11 42L28 37ZM47 33L61 41L58 44L41 38Z" fill="#BDB1A3"/>`]];
+const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
+const playerHTML=`<div class="player"><div class="pr"><button class="play" id="pl" data-t="להקשיב">להקשיב</button><button class="ghost" id="rw">מהתחלה</button></div><div class="pr" role="group" aria-label="מהירות" id="spd"><span>מהירות</span>${SP.map(([v,t,d,g])=>`<button data-v="${v}" aria-label="${t}: ${d}" title="${d}"><svg viewBox="-1 0 64 46" aria-hidden="true">${g}</svg>${t}</button>`).join('')}</div><div class="pr" id="vb"><label for="vol">עוצמה</label><input dir="ltr" type="range" id="vol" min="0" max="100" step="5"><output id="vo"></output></div><p class="small" id="vn" hidden>את העוצמה של הקול האוטומטי משנים בכפתורי המכשיר.</p></div>`;
+function player(text,who,fail){const go=()=>say(text,who,0,$('pl'),fail);const sh=()=>{[...$('spd').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===R()));$('vol').value=Math.round(VO()*100);$('vo').textContent=Math.round(VO()*100)+'%';const t=(cur?cur.kind:srcOf(text,who))==='tts';$('vb').hidden=t;$('vn').hidden=!t};sh();
+ $('pl').onclick=()=>{if(cur&&cur.btn===$('pl')){if(cur.kind==='clip'&&clip){cur.paused?clip.play():clip.pause();cur.paused=!cur.paused;mark($('pl'),!cur.paused)}else if(cur.kind==='tts'&&tts.pause){cur.paused?tts.resume():tts.pause();cur.paused=!cur.paused;mark($('pl'),!cur.paused)}else hush()}else{go();sh()}};
+ $('rw').onclick=()=>{go();sh()};
+ $('spd').onclick=e=>{const b=e.target.closest('button'),v=b&&+b.dataset.v;if(!v)return;st.rate=v;save();sh();if(cur){if(cur.kind==='clip'&&clip)clip.playbackRate=crate(v);else go()}};
+ $('vol').oninput=()=>{st.vol=$('vol').value/100;$('vo').textContent=$('vol').value+'%';if(clip)setVol(clip,VO())};$('vol').onchange=()=>{save();if(cur&&cur.kind==='local')go()}}
+
+/* ---------- מעקב: מה קרה בכל שאלה. tries טעויות, hint רמז, shown הוצגה תשובה, alt תשובה אפשרית אחרת, sp כתיב ---------- */
+const track=(it,ev)=>{if(!it||!it.qid||it.again)return;const k=run.l+':'+it.qid,x=st.log[k]=st.log[k]||{l:run.l};if(ev==='done')x.done=1;else if(!x.done&&ev!=='seen')x[ev]=(x[ev]||0)+1;save()};
+const FREE=/^(compare|style|words|top|scene|speak|write)$/;
+const status=x=>!x.done?'skip':x.shown?'shown':x.hint?'hint':x.tries?'fixed':'first';
+const tally=l=>{const c={first:0,fixed:0,hint:0,shown:0,skip:0,free:0};Object.entries(st.log).forEach(([k,x])=>{if(x.l!=l)return;const id=k.slice(2),y=[...L[1].s,...L[2].s].flatMap(s=>Array.isArray(s.items)?s.items:[]).find(z=>z.qid===id);if(!y)return;c[x.done&&FREE.test(y.k)?'free':status(x)]++});return c};
+/* ---------- ניווט ---------- */
+function show(v){hush();clearInterval(timer);stopMic();['vHome','vPath','vRun'].forEach(i=>$(i).hidden=i!==v);scrollTo(0,0)}
+let solo=0;const tag=x=>{if(solo)x=x=='start'?'student':x.replace('lesson','student');try{if(location.hash.slice(1)!==x)history.replaceState(null,'','#'+x)}catch(e){}};
+function home(){show('vHome');tag('start');const l=st.done[1]<L[1].s.length?1:2,known=st.name&&st.g;$('join').hidden=known;$('lessons').hidden=!known;if(known)$('hi').textContent='שלום, '+st.name+'! ממשיכים מהמקום שבו השיעור נגמר.';$('nm').value=st.name;
+ const pr=()=>{[...$('he').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.g));$('go').disabled=!(st.g&&$('nm').value.trim())};pr();$('nm').oninput=pr;$('he').onclick=e=>{const g=e.target.dataset.g;if(g){st.g=g;pr()}};
+ $('go').textContent=known?'ממשיכים':'מתחילים';$('go').onclick=()=>{st.name=$('nm').value.trim();save();lesson(l)};
+ $('lessons').innerHTML=[1,2].map(n=>`<button class="lc" data-l="${n}"><span class="small">תרגול אחרי ${L[n].d}</span><h2>${L[n].t}</h2><p>${L[n].p}</p><span class="pb"><i style="width:${st.done[n]/L[n].s.length*100}%"></i></span></button>`).join('');
+ $('lessons').onclick=e=>{const b=e.target.closest('.lc');if(b)lesson(+b.dataset.l)}}
+function lesson(l,msg){show('vPath');tag('lesson-'+l);const S=L[l].s,d=st.done[l],fin=d>=S.length;
+ $('vPath').innerHTML=revBar()+`<button class="slow" id="bk0" style="padding:0">לכל השיעורים</button><div class="lh"><span>תרגול אחרי ${L[l].d}</span><h1 style="font-size:32px">${L[l].t}</h1><p>${L[l].p}</p><b>${fin?'סיימתם את כל השלבים':'סיימתם '+d+' מתוך '+S.length+' שלבים'}</b><span class="pb"><i style="width:${d/S.length*100}%"></i></span></div>${l==1?'<p class="fb">מחלקים לשני ימים: <b>חלק א</b> ביום השיעור, ו<b>חלק ב</b> יום או יומיים אחריו. אפשר גם לעשות הכול ברצף. ההתקדמות נשמרת במכשיר.</p>':''}<h2 style="margin-top:24px">המסלול שלכם</h2><ol class="steps">${S.map((s,i)=>`${l==1&&i==0?'<li class="part">חלק א, ביום השיעור: האדם הטוב</li>':l==1&&S[i-1].end?'<li class="part">חלק ב, יום או יומיים אחרי: השפה והתגובה</li>':''}<li class="${i<d?'on':i==d?'now':''}"><span>${i<d?'':i+1}</span><button class="sc" data-s="${i}" ${i<=d||REVIEW?'':'disabled'}><span><b>${s.n}</b><span class="small">${s.a} · כ־${s.min} דקות</span></span><em>${i<d?'שוב':i==d?'עכשיו':REVIEW?'פתוח':'נעול'}</em></button></li>`).join('')}</ol><div class="dock"><div class="wrap narrow"><div><span class="small">${msg||'שלב '+Math.min(d+1,S.length)+' מתוך '+S.length}</span><br><b>${fin?'השיעור הסתיים':'הבא: '+S[d].n}</b></div><button class="main" id="pn">${fin?'סיכום':d?'ממשיכים':'מתחילים'}</button></div></div>`;
+ document.querySelector('.steps').insertAdjacentHTML('afterend',`<div class="links" style="margin:4px 0 10px"><button id="fxb">${st.fx===0?'להפעיל צלילים':'לכבות צלילים'}</button></div>`);$('fxb').onclick=()=>{st.fx=st.fx===0?1:0;save();$('fxb').textContent=st.fx===0?'להפעיל צלילים':'לכבות צלילים';fx(1)};$('bk0').onclick=home;if($('rvb'))$('rvb').onclick=()=>{setReview(!REVIEW);lesson(l)};$('pn').onclick=()=>{if(!st.g)return home();if(fin){run={l,s:S.length-1,i:1,q:[1],miss:0};show('vRun');path();finish()}else start(l,d)};
+ document.querySelector('.steps').onclick=e=>{const b=e.target.closest('.sc');if(b&&!b.disabled)start(l,+b.dataset.s)}}
+function words(it,p){const rec=x=>!!keyOf(x.w),pl=(x,i)=>rec(x)?`<button class="play" data-i="${i}" aria-label="להקשיב: ${esc(x.w)}"></button>`:'';
+ B(head(it.t||'זוכרים את המילים?',it.p||p)+(it.t&&!it.gen?'':`<p class="small" style="margin-bottom:12px"><b class="m">כחול</b>: זכר. <b class="f">ורוד</b>: נקבה.</p>`)+`<div class="stage" id="wl">${it.w[0].g?`<p class="big" style="text-align:start;margin-bottom:12px">בחופשה הייתי ב...</p><div class="places">${it.w.map((x,i)=>x.g?`<button class="play pic" data-i="${i}" data-c="1" aria-label="תמונה ${i+1}: לגלות"><svg viewBox="0 0 120 70" aria-hidden="true">${x.g}</svg><span>?</span></button>`:'').join('')}</div>`:''}${it.w.map((x,i)=>x.g?'':`${x.q?`<h3 class="wq">${x.q}</h3>`:''}<div class="wk">${it.open?`<b>${x.h}</b>${pl(x,i)}<p>${x.x}</p>`:`<b class="cue">${x.x}</b><button class="rv" data-i="${i}" data-c="1">לגלות</button>`}</div>`).join('')}</div><button class="main" id="next">${it.btn||'ממשיכים'}</button>`);
+ $('wl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=it.w[b.dataset.i];if(b.dataset.c){delete b.dataset.c;if(x.g){b.querySelector('span').textContent=x.h;b.setAttribute('aria-label',x.h)}else{const d=b.parentNode;d.innerHTML=`<b>${x.h}</b>${pl(x,b.dataset.i)}<p>${x.x}</p>`;const n=d.querySelector('button');n&&n.focus()}}if(rec(x))say(x.w,'ronit',0,b.isConnected?b:$('wl').querySelector(`.play[data-i="${b.dataset.i}"]`),()=>{})};$('next').onclick=adv}
+function warm(){const seen=new Set(),out=[],add=(id,sub)=>{const key=id+'/'+(sub??'');if(out.length>2||seen.has(key))return;const x=single(id,sub);if(x){seen.add(key);out.push(x)}};
+ [...st.err].reverse().filter(e=>e.l===1&&e.qid).forEach(e=>add(e.qid,e.sub));const ids=new Set(out.map(x=>x.qid));WARM.filter(id=>!ids.has(id)).forEach(id=>add(id));return out}
+function start(l,s){const S=L[l].s[s];run={l,s,i:0,q:(S.items==='warm'?warm():S.items).map(x=>({...x,was:gen(x.was),s:gen(x.s)})),miss:0};show('vRun');item()}
+function jump(){if(!REVIEW){$('jump').hidden=true;return}const S=L[run.l].s;$('jump').hidden=false;$('jn').textContent='מצב בדיקה';
+ $('jp').disabled=!run.i&&!run.s;$('jp').onclick=()=>{if(run.i){run.i--;item()}else{start(run.l,run.s-1);run.i=run.q.length-1;item()}};
+ $('jx').disabled=run.s+1>=S.length&&run.i+1>=run.q.length;$('jx').onclick=()=>{if(run.i+1<run.q.length){run.i++;item()}else start(run.l,run.s+1)}}
+function path(){jump();const n=L[run.l].s.length,i=Math.min(run.i+1,run.q.length);$('path').innerHTML=`<span class="pt">שלב ${run.s+1} מתוך ${n} · תרגיל ${i} מתוך ${run.q.length}</span><i><b style="width:${Math.round((run.s+run.i/run.q.length)/n*100)}%"></b></i>`}
+const head=(t,p)=>`<div class="ask"><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>`;
+const B=h=>{$('body').innerHTML=h};
+const readBox=(o)=>`<details class="rd" ${o?'open':''}><summary>הבלוג של דורית, בקצרה</summary>${BLOG.split('|').map(x=>`<p>${x}</p>`).join('')}<p class="small">הטקסט המלא: מצגת שיעור 1, שקפים 4 עד 6.</p></details>`;
+function good(msg,next){if(!/^התשובה:/.test(msg))fx(1);const f=document.createElement('div');f.innerHTML=`<div class="fb good">${msg}</div><button class="main" id="next">ממשיכים</button>`;$('body').append(f);$('next').onclick=next||adv;$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}
+function hint(msg){let f=$('hint');if(!f){f=document.createElement('div');f.id='hint';f.className='fb';$('body').append(f)}f.innerHTML=msg;f.scrollIntoView({block:'nearest'})}
+function wrong(it,a,q){if(a!=='(רמז)'&&!q)fx(0);track(it,a==='(רמז)'?'hint':'tries');if(it.miss)return;it.miss=1;run.miss++;st.err.push({l:run.l,qid:it.qid,sub:it.sub,tag:it.tag,a:String(a).slice(0,80),r:typeof it.r==='number'?it.o[it.r]:it.r});st.err=st.err.slice(-60);save();
+ if(/^(pick|type|order)$/.test(it.k)&&!it.again){const c={...it,miss:0,again:1};run.q.splice(Math.min(run.i+3,run.q.length),0,c)}}
+function adv(){track(run.q[run.i],'done');run.i++;run.i<run.q.length?item():stationEnd()}
+function stationEnd(){path();const S=L[run.l].s,last=run.s+1>=S.length;st.done[run.l]=Math.max(st.done[run.l],run.s+1);save();if(last)return finish();lesson(run.l,run.miss?'כל הכבוד! מה שהיה קשה חזר לתרגול':'כל הכבוד! הכול נכון בניסיון הראשון')}
+
+/* ---------- מכניקות ---------- */
+function item(){hush();clearInterval(timer);path();const it=run.q[run.i],S=L[run.l].s[run.s];track(it,'seen');const p=it.again?'חוזרים על זה פעם נוספת':{voice:'מקשיבים ובוחרים תשובה אחת',pick:'בוחרים תשובה אחת',type:'כותבים את המילה החסרה'}[it.k]||S.a;({bank,tf,style,scene,places,compare,words,top,grid,talk,build,bridge,voice,pick,type,order,chain,speak,write})[it.k](it,p);scrollTo(0,0)}
+function voice(it,p){const who=P[it.who];B(head(it.q||'מה '+who.n+(/ronit|maya/.test(it.who)?' חושבת?':' חושב?'),p)+`<div class="stage"><div id="pc"></div><div class="voice">${face(it.who)}<div><h3>${who.n}</h3></div></div>${playerHTML}<div class="links" id="rl" hidden><button id="rt2">קשה? לקרוא את הטקסט</button></div><p id="tx" style="margin-top:14px" hidden>${esc(it.text)}</p></div><div class="opts" id="op">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`);
+ const fail=()=>{$('tx').hidden=false;hint('אין כרגע קול בעברית במכשיר הזה, אז אפשר לקרוא את ההודעה.')};
+ player(it.text,it.who,fail);const lw=setInterval(()=>{if(!$('rl'))return clearInterval(lw);if(cur&&cur.btn===$('pl')&&!cur.paused)$('rl').dataset.p=1;else if($('rl').dataset.p){$('rl').hidden=false;clearInterval(lw)}},300);$('rt2').onclick=()=>{track(it,'hint');$('tx').hidden=false;$('rl').hidden=true};
+ opts(it,()=>{const more=run.q[run.i+1]&&run.q[run.i+1].text===it.text;$('tx').hidden=!!more;$('rl').remove();if(it.pic)$('pc').innerHTML=SEA;return more?'בדיוק. עוד שאלה על אותה הודעה.':'בדיוק. עכשיו אפשר גם לקרוא.'},()=>say(it.text,it.who,1,$('pl'),fail))}
+function opts(it,ok,bad){let fin=0;$('op').onclick=e=>{const b=e.target.closest('.opt');if(!b||fin||b.classList.contains('bad'))return;const i=+b.dataset.i;
+ if(i===it.r){fin=1;b.classList.add('good');$('hint')&&$('hint').remove();good(ok())}
+ else if(it.also&&it.also[i]){fin=1;track(it,'alt');b.classList.add('good');if($('gp')){$('gp').textContent=it.o[i];$('gp').classList.add('good')}$('hint')&&$('hint').remove();good(it.also[i])}
+ else{b.classList.add('bad');wrong(it,it.o[i].trim());hint(it.hint);bad&&bad()}}}
+/* [שורה, עמודה] של המשבצות הריקות */
+const HOLES=[[0,0],[5,4],[1,2],[2,3],[4,0]],INSENT={'1-2':'מאיה ___ גם על אנשים שהיא לא מכירה.','2-3':'השכנים שלי ___ לכל מי שמבקש.','4-0':'גם מי שעוזר לכולם צריך ___ לעצמו.'},EXTRA=['חושבים','עוזר','דואג'],WHO=['שם פועל: ל...','הוא','היא','הם','הן'];
+function grid(it,p){const left=HOLES.map(([a,b])=>a+'-'+b),bank=[...HOLES.map(([a,b])=>ROWS[a][0][b]),...EXTRA].map((w,i)=>[w,(i*5+3)%8]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);let at=left[0];
+ B(head('משלימים את הטבלה','שתי משבצות חסרות בטבלה, ושלושה פעלים במשפטים. יש גם מילים מיותרות')+`<table class="vt" id="tb"><thead><tr>${FORMS.map(f=>`<th>${f}</th>`).join('')}</tr></thead><tbody>${ROWS.map((x,a)=>`<tr>${x[0].map((w,b)=>left.includes(a+'-'+b)&&!INSENT[a+'-'+b]?`<td><button data-h="${a}-${b}" aria-label="${FORMS[b]}, חסר"></button></td>`:`<td>${w}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="gs" id="gs">${Object.entries(INSENT).map(([k,s])=>`<p>${s.replace('___',`<button data-h="${k}" aria-label="פועל חסר"></button>`)}</p>`).join('')}</div><p id="now" style="text-align:center;margin:14px 0 10px;font-weight:700"></p><div class="tiles" id="bk">${bank.map(w=>`<button class="tile">${w}</button>`).join('')}</div>`);
+ const all=()=>[...$('body').querySelectorAll('[data-h]')],show=()=>{all().forEach(b=>b.classList.toggle('cur',b.dataset.h===at));if(at){const [a,b]=at.split('-');$('now').textContent=INSENT[at]?'איזה פועל מתאים למשפט?':'מחפשים: '+FORMS[b]+(b>0?' ('+WHO[b]+')':' (מתחיל ב־ל)')}};show();
+ $('tb').onclick=$('gs').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&left.includes(b.dataset.h)){at=b.dataset.h;show()}};
+ $('bk').onclick=e=>{const t=e.target.closest('.tile');if(!t||!at)return;const [a,b]=at.split('-').map(Number),ok=ROWS[a][0][b];if(t.textContent===ok){const c=$('body').querySelector(`[data-h="${at}"]`);if(INSENT[at])c.outerHTML=`<b class="gok">${ok}</b>`;else{c.parentNode.className='ok';c.parentNode.textContent=ok}t.remove();left.splice(left.indexOf(at),1);$('hint')&&$('hint').remove();if(left.length){fx(1);at=left[0];show()}else{at=null;$('now').remove();$('bk').remove();good('<b>הכול במקום.</b> אחרי "צריך" בא שם הפועל: צריך <b>לדאוג</b>.')}}
+  else{wrong({...it,sub:a+'-'+b,tag:b?'agr':'inf',r:ok,miss:0},t.textContent);const same=ROWS[a][0].includes(t.textContent);hint(INSENT[at]?(same?'הפועל נכון, הצורה לא. מי עושה את הפעולה? ומה בא לפני הפועל?':'המשמעות לא מתאימה למשפט. נסו פועל אחר.'):same?'הפועל נכון, הצורה לא. מחפשים: '+FORMS[b]+'.':'זה פועל אחר. הסתכלו על השורה.')}}}
+const figure=(k,mood)=>{const s=body(P[k]),smile='M42 65Q50 72 58 65';return (mood==='sad'?s.replace(smile,'M42 69Q50 63 58 69'):s)+`<g class="bars" fill="#157DC0"><rect x="92" y="36" width="5" height="20" rx="2.5"/><rect x="101" y="29" width="5" height="34" rx="2.5"/><rect x="110" y="38" width="5" height="16" rx="2.5"/></g>`};
+function scene(it,p){const n=DLG.length;let k=-1;
+ B(head('קשה להיות מושלם','נועם ומאיה מדברים בעבודה. צופים ומבינים: מה קרה?')+`<div class="film"><div class="fw"><video id="vd" controls playsinline preload="metadata" poster="video/poster-maya.jpg"><source src="video/noam-maya.mp4" type="video/mp4"><source src="video/noam-maya.webm" type="video/webm"></video><button id="pl" aria-label="לצפות בסרטון"></button></div><p id="cap" class="cap" hidden></p></div><p id="snd" class="fb" hidden></p><div class="player" style="border:0;margin-top:4px"><div class="pr" id="spd" role="group" aria-label="מהירות"><span>מהירות</span>${SP.map(([v,t,d,g])=>`<button data-v="${v}" aria-label="${t}: ${d}" aria-pressed="${v===R()}"><svg viewBox="-1 0 64 46" aria-hidden="true">${g}</svg>${t}</button>`).join('')}</div><label class="pr" style="min-height:44px"><input type="checkbox" id="sb" style="width:22px;height:22px;accent-color:var(--blue)" ${st.sub===1?'checked':''}> <span style="min-width:0">כתוביות (כדאי לצפות קודם בלי)</span></label></div><button class="ghost" id="tb" aria-expanded="false" aria-controls="tr" style="width:100%;margin-bottom:14px">תמלול השיחה</button><div class="tr" id="tr" hidden><p class="small">לוחצים על משפט כדי לשמוע אותו שוב.</p>${DLG.map(([w,t],i)=>`<button data-i="${i}"><b>${P[w].n}</b><span>${esc(t)}</span></button>`).join('')}</div><button class="main" id="next">לשאלות</button>`);
+ const v=$('vd'),sub=()=>{$('cap').hidden=!$('sb').checked;k=0;while(k+1<n&&v.currentTime>=CUES[k+1]-.05)k++;$('cap').innerHTML=`<b>${P[DLG[k][0]].n}:</b> ${esc(DLG[k][1])}`;[...$('tr').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('cur',i===k&&(!v.paused||v.currentTime>0)))},help=w=>{if($('snd')){$('snd').hidden=false;$('snd').innerHTML='הסרטון לא נפתח בדפדפן הזה. צלמו את המסך ושלחו למורה. <span dir="ltr">('+w+')</span>'}};
+ v.volume=1;v.muted=false;v.defaultPlaybackRate=v.playbackRate=crate(R());sub();
+ v.ontimeupdate=v.onseeked=()=>$('cap')&&sub();v.onplay=()=>{hush();if($('pl'))$('pl').hidden=true};v.onended=()=>{if($('pl'))$('pl').hidden=false};
+ v.lastElementChild.onerror=()=>help('source');v.onerror=()=>help(v.error&&v.error.code);
+ const go=()=>v.play().catch(e=>{if(e.name!=='AbortError')help(e.name)});$('pl').onclick=go;
+ $('spd').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.rate=+b.dataset.v;save();[...$('spd').querySelectorAll('button')].forEach(z=>z.setAttribute('aria-pressed',+z.dataset.v===R()));v.playbackRate=crate(R())};
+ $('sb').onchange=()=>{st.sub=$('sb').checked?1:0;save();sub()};$('tb').onclick=()=>{const o=$('tr').hidden;$('tr').hidden=!o;$('tb').setAttribute('aria-expanded',o);$('tb').textContent=o?'להסתיר את התמלול':'תמלול השיחה'};
+ $('tr').onclick=e=>{const b=e.target.closest('button');if(b){v.currentTime=CUES[+b.dataset.i]+.02;go()}};$('next').onclick=()=>{v.pause();adv()}}
+/* אחרי תשובה נכונה: המשפט המלא נשמע מיד, ואפשר לשמוע שוב */
+const sentence=t=>`<div style="display:flex;align-items:center;gap:14px;justify-content:space-between"><b style="font-size:20px">${t}</b>${keyOf(t)?`<button class="play" id="full" aria-label="לשמוע שוב: ${esc(t)}" style="flex:none;width:52px;padding:0;justify-content:center;border-radius:50%"></button>`:''}</div>`;
+const hear=t=>{const b=$('full');if(!b)return;b.onclick=()=>say(t,'ronit',0,b,()=>{});setTimeout(()=>b.isConnected&&b.click(),st.fx===0?0:520)};
+function bank(it,p){const left=it.w.map((_,i)=>i),N=it.w.length,tiles=[...new Map(it.w.map(x=>[x[1],x])).values()].map(([,a],i)=>[a,(i*3+2)%(N%3?N:N+1)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);let at=0;
+ B(head(it.q,it.p||'לוחצים על משפט, ואז על המילה המתאימה')+`<div class="bk" id="bl">${it.w.map(([s],i)=>`<button data-i="${i}">${s.replace('___','<span class="gap">&nbsp;</span>')}</button>`).join('')}</div><div class="tiles" id="bk" style="margin-top:18px">${tiles.map(t=>`<button class="tile">${t}</button>`).join('')}</div>`);
+ const show=()=>[...$('bl').children].forEach((b,i)=>b.classList.toggle('cur',i===at));show();
+ $('bl').onclick=e=>{const b=e.target.closest('button');if(b&&left.includes(+b.dataset.i)){at=+b.dataset.i;$('hint')&&$('hint').remove();show()}};
+ $('bk').onclick=e=>{const t=e.target.closest('.tile');if(!t||at==null)return;const [,a,soft,also]=it.w[at],v=t.textContent;if(v===a||(also||[]).includes(v)){if(v!==a)track(it,'alt');const b=$('bl').children[at],g=b.querySelector('.gap');g.textContent=v;g.classList.add('good');b.classList.add('ok');if(!it.reuse)t.remove();left.splice(left.indexOf(at),1);$('hint')&&$('hint').remove();if(left.length){fx(1);at=left[0];if(v!==a&&soft&&soft[v])hint(soft[v]);show()}else{at=null;show();$('bk').remove();good((it.ok||'הכול במקום.')+(v!==a&&soft&&soft[v]?'<br>'+soft[v]:''))}}
+  else if(soft&&soft[v]){track(it,'alt');hint(soft[v])}else{wrong({...it,sub:at,r:a,miss:0},v);hint(it.hint)}}}
+function tf(it,p){let n=0,bad=0;B(head(it.q,it.p)+(it.read?readBox(1):'')+`<div id="tl">${it.w.map(([s],i)=>`<div class="tf" data-i="${i}"><p>${s}</p><div class="${it.cats.length>2?'cats':''}">${it.cats.map((c,v)=>`<button data-v="${v}">${c}</button>`).join('')}</div></div>`).join('')}</div>`);
+ $('tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.tf'),i=+d.dataset.i,x=it.w[i];if(d.classList.contains('ok'))return;const ok=+b.dataset.v===x[1];if(!ok){bad++;wrong({...it,sub:i,r:it.cats[x[1]],miss:0},x[0].replace(/<[^>]+>/g,'')+' = '+it.cats[+b.dataset.v])}d.classList.add('ok');d.classList.toggle('no',!ok);d.querySelector('div').className='';d.querySelector('div').innerHTML=`<b>${it.cats[x[1]]}.</b> ${x[2]}`;n++;if(n===it.w.length)good((bad?(it.w.length-bad)+' מתוך '+it.w.length+' בניסיון הראשון. ':'')+(it.cats.length>2||!bad?it.ok:'קראו שוב את ההסברים.'));else if(ok)fx(1)}}
+function style(it,p){const cell=([t,w],c)=>{const on=keyOf(w);return `<td class="${c?'sl':''}">${on?`<button data-w="${esc(w)}">${t}</button>`:t}</td>`};
+ B(head('איך היה?','כל שורה אומרת אותו דבר, פעם בלי סלנג ופעם בסלנג')+`<table class="sty"><thead><tr>${it.cols.map((c,i)=>`<th class="${i?'sl':''}">${c}</th>`).join('')}</tr></thead><tbody>${it.rows.map(([n,...x])=>`<tr><th colspan="${it.cols.length}" class="rw">${n}</th></tr><tr>${x.map(cell).join('')}</tr>`).join('')}</tbody></table><p class="small" style="margin:12px 0 20px"><b>סלנג</b> הוא לא שפה לא מנומסת. הוא מתאים לחברים ולמשפחה, ופחות למייל למרצה או למכתב רשמי.</p><button class="main" id="next">ממשיכים</button>`);
+ document.querySelector('.sty').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w,'ronit',0,null,()=>{})};$('next').onclick=adv}
+function places(it,p){let i=0;const ALL=PLACES.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),n=2;const draw=()=>{const x=ALL[i],o=[x,ALL[(i+3)%8],ALL[(i+5)%8]].sort((a,b)=>(a.h.charCodeAt(1)*7+i*5)%11-(b.h.charCodeAt(1)*7+i*5)%11);
+ B(head('איך קוראים למקום הזה?','תמונה '+(i+1)+' מתוך '+n)+`<div class="stage" style="padding:14px"><svg class="post-card" style="margin:0" viewBox="0 0 120 70" role="img" aria-label="תמונה של מקום">${x.g}</svg></div><div class="opts row" id="op">${o.map(y=>`<button class="opt">${y.h}</button>`).join('')}</div>`);
+ $('op').onclick=e=>{const b=e.target.closest('.opt');if(!b||$('next')||b.classList.contains('bad'))return;if(b.textContent===x.h){b.classList.add('good');$('hint')&&$('hint').remove();good(sentence(x.w),()=>{i++;i<n?draw():adv()});hear(x.w)}else{b.classList.add('bad');fx(0);if(!it['m'+i]){it['m'+i]=1;it.miss=0;wrong(Object.assign(it,{tag:'vocab',r:x.h,again:1}),b.textContent,1)}hint('לא המקום הזה. הסתכלו שוב בתמונה.')}}};draw()}
+function compare(it,p){let i=0;const n=it.w.length;const draw=()=>{const [q,a,c]=it.w[i];let url=null,on=0,sec=0;
+ B(head('המורה שואלת','עונים בלי לקרוא: משפט שלם, פועל בעבר'+(c.includes('כי')?', והסבר עם "כי"':'')+'. שאלה '+(i+1)+' מתוך '+n)+`<div class="stage"><div style="display:flex;align-items:center;gap:14px;justify-content:space-between;margin-bottom:20px"><b style="font-size:23px">${q}</b>${keyOf(q)?'<button class="play" id="pq" data-t="השאלה" style="flex:none">השאלה</button>':''}</div><button class="rec" id="rc">עונים</button><p id="rt" style="text-align:center">לוחצים ועונים בקול.</p><p class="small" style="text-align:center">ההקלטה נשארת במכשיר. אין בדיקה אוטומטית.</p><div class="links"><button id="hp">איך מתחילים?</button></div></div><div id="af" hidden></div>`);
+ const ask=()=>$('pq')&&say(q,'ronit',0,$('pq'),()=>{});if($('pq'))$('pq').onclick=()=>cur&&cur.btn===$('pq')?hush():ask();ask();
+ $('hp').onclick=()=>{$('rt').innerHTML='מתחילים ב: <b>'+c+'</b>'};
+ const mine=u=>{url=u;if($('pm')){$('pm').disabled=false;$('up2')&&($('up2').hidden=true)}};
+ const reveal=blocked=>{if(!$('af'))return;$('af').hidden=false;$('af').innerHTML=`<div class="fb good"><span class="small">המורה ענתה על עצמה. התשובה שלכם יכולה להיות אחרת:</span><br><b style="font-size:20px">${a}</b></div><div class="cmp" style="margin-bottom:14px"><button class="play" id="pt" data-t="המורה" ${keyOf(a)?'':'disabled'}>המורה</button><button class="play" id="pm" data-t="אני" ${url?'':'disabled'}>אני</button></div>${blocked?'<label id="up2" class="ghost" style="display:block;cursor:pointer;margin-bottom:14px">כדי לשמוע את עצמכם: הדפדפן חוסם כאן את המיקרופון. אפשר להקליט בטלפון ולצרף את הקובץ<input type="file" id="fl2" accept="audio/*" capture style="position:absolute;opacity:0;width:1px;height:1px"></label>':''}<h3>בודקים את עצמנו</h3><div class="selfc" id="sc" style="margin:10px 0 16px"><button aria-pressed="false">עניתי במשפט שלם</button><button aria-pressed="false">הפועל בעבר</button>${c.includes('כי')?'<button aria-pressed="false">אמרתי למה</button>':''}</div><button class="main" id="ok">${i+1<n?'לשאלה הבאה':'ממשיכים'}</button>`;
+  $('sc').onclick=e=>{const b=e.target.closest('button');b&&b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};$('pt').onclick=()=>cur&&cur.btn===$('pt')?hush():say(a,'ronit',0,$('pt'),()=>{});
+  $('pm').onclick=()=>{if(cur&&cur.btn===$('pm'))return hush();hush();const b=$('pm'),x=clip=new Audio(url);cur={btn:b,kind:'clip'};mark(b,1);const z=()=>{if(cur&&cur.btn===b)cur=null;mark(b,0)};x.onended=z;x.play().catch(z)};
+  if($('fl2'))$('fl2').onchange=()=>{const f=$('fl2').files[0];if(f)mine(URL.createObjectURL(f))};$('ok').onclick=()=>{i++;hush();stopMic();i<n?draw():adv()};$('af').scrollIntoView({block:'nearest',behavior:'smooth'})};
+ const stop=()=>{on=0;clearInterval(timer);$('rc').classList.remove('on');$('rc').textContent='שוב';if(mic&&mic.state==='recording')mic.stop();else{$('rt').textContent='עניתם בקול. עכשיו שומעים דוגמה.';reveal(1)}};
+ $('rc').onclick=async()=>{if(on)return stop();hush();on=1;sec=0;stopMic();$('rc').disabled=true;$('af').hidden=true;try{const s=await navigator.mediaDevices.getUserMedia({audio:true});if(!$('rc')){s.getTracks().forEach(t=>t.stop());return}const m=mic=new MediaRecorder(s),d=[];m.ondataavailable=e=>d.push(e.data);m.onstop=()=>{s.getTracks().forEach(t=>t.stop());if(!$('rc'))return;url&&URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(d,{type:m.mimeType}));$('rt').textContent='הוקלט. לוחצים על "אני" כדי לשמוע.';reveal(0)};m.start()}catch(e){mic=null}if(!$('rc'))return;
+  $('rc').disabled=false;$('rc').classList.add('on');const t=()=>{$('rc').textContent='סיימתי';$('rt').textContent=(mic?'מקליטים: ':'עונים בקול: ')+sec+(sec==1?' שנייה':' שניות')};t();timer=setInterval(()=>{++sec>=20?stop():t()},1000)}};draw()}
+function top(it,p){const s=new Set();B(head('מה הכי חשוב לכם באדם טוב?','בוחרים שלוש תכונות')+`<div class="tp" id="op">${TOP.map(([m,f,x],i)=>`<div><button class="opt" aria-pressed="false" data-i="${i}"><b>${m}</b><span>${x}</span></button>${keyOf(m+', '+f)?`<button class="play" data-p="${i}" aria-label="להקשיב: ${m}, ${f}"></button>`:''}</div>`).join('')}</div><p class="big" id="ts" style="margin:22px 0;min-height:3em"><span class="small">בחרתם 0 מתוך 3</span></p>`);
+ const txt=()=>{const a=[...s].map(i=>TOP[i][0]);return 'בשבילי, אדם טוב הוא '+(a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ו'+a.at(-1))+'.'};
+ $('op').onclick=e=>{const q=e.target.closest('.play');if(q){const t=TOP[q.dataset.p];return say(t[0]+', '+t[1],'ronit',0,q,()=>{})}const b=e.target.closest('.opt');if(!b||$('next'))return;const i=+b.dataset.i;s.has(i)?s.delete(i):s.size<3&&s.add(i);[...$('op').querySelectorAll('.opt')].forEach((x,j)=>{x.classList.toggle('good',s.has(j));x.setAttribute('aria-pressed',s.has(j))});$('ts').innerHTML='<span class="small">בחרתם '+s.size+' מתוך 3</span><br>'+(s.size?txt():'');
+  if(s.size===3){st.top=[...s].map(i=>TOP[i][0]);st.posts=st.posts.filter(x=>x.k!='top');const at=st.posts.findIndex(x=>x.k!='vac');st.posts.splice(at<0?st.posts.length:at,0,{k:'top',l:1,t:txt()});save();good('איזו תכונה הכי חשובה מבין השלוש, ולמה? אומרים בקול: <b>הכי חשוב לי שהוא ..., כי ...</b>')}}}
+function talk(it,p){B(head(it.q,'אתם רוצים להגיד שהיה ממש כיף')+`<div class="stage" style="padding:0;overflow:hidden"><div style="background:var(--ice);padding:16px 20px;text-align:center"><span class="small">אתם רוצים להגיד:</span><p class="big" style="margin-top:2px">היה לי ממש כיף בחופשה!</p></div><div class="sayto" style="padding:18px 20px">${face(it.who)}<div style="flex:1"><h3>${it.n}</h3><p>"${it.ask}"</p></div>${keyOf(it.ask)?'<button class="play mini" id="pq" aria-label="לשמוע את השאלה"></button>':''}</div></div>`+`<div class="opts" id="op">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`);
+ if($('pq')){$('pq').onclick=()=>cur&&cur.btn===$('pq')?hush():say(it.ask,it.who,0,$('pq'),()=>{});$('pq').click()}
+ let fin=0;$('op').onclick=e=>{const b=e.target.closest('.opt');if(!b||fin||b.classList.contains('bad')||b.classList.contains('soft'))return;const i=+b.dataset.i;
+  if(i===it.r){fin=1;b.classList.add('good');$('hint')&&$('hint').remove();good(keyOf(it.o[i])?sentence(it.o[i])+it.ok:it.ok);hear(it.o[i])}else if(i===it.soft){b.classList.add('soft');track(it,'alt');hint(it.sh)}else{b.classList.add('bad');wrong(it,it.o[i]);hint(it.hint)}}}
+const vtext=a=>`${a[0]==='נשארתי בבית'?'':'בחופשה '}${a[0]}${a[0]==='נשארתי בבית'?' בחופשה':''}. ${a[1]}. ${a[2]}, ${a[3]}.`;
+function build(it,p){const a=[];const up=x=>/כיף|אש/.test(x);
+ const draw=()=>{const k=a.length,sofar=a.map(x=>`<p>${x}</p>`).join('');if(k===4){st.vac=a.slice();save();B(head('זאת החופשה שלכם','קראו אותה בקול פעם אחת')+`<div class="stage vac">${sofar}</div>`);$('body').insertAdjacentHTML('beforeend','<div class="links" style="margin-bottom:8px"><button id="ag">לבנות מחדש</button></div>');$('ag').onclick=()=>{a.length=0;draw()};return good('ולמרצה? <b>'+(up(a[2])?'נהניתי מאוד':'לא כל כך נהניתי')+', '+a[3]+'.</b><br>עכשיו המילים נעלמות, ואתם מספרים לבד.')}
+  const o=k<3?BQ[k][1]:up(a[2])?['כי סוף סוף היה לי זמן','כי פגשתי חברים','כי האוכל היה טעים']:['כי ירד גשם','כי היה חם מדי','כי הכול היה יקר'];
+  B(head(BQ[k][0],'בונים חופשה, אמיתית או דמיונית')+(k?`<div class="stage vac">${sofar}</div>`:'')+`<div class="opts row" id="op">${o.map(x=>`<button class="opt">${x}</button>`).join('')}</div>`);$('op').onclick=e=>{const b=e.target.closest('.opt');if(b){a.push(b.textContent);draw()}}};draw()}
+function bridge(it,p){const o=[['חבר','חבר עזר לי.'],['מישהו מהמשפחה','מישהו מהמשפחה עזר לי.'],['אדם שלא הכרתי','אדם שלא הכרתי עזר לי.'],['אף אחד','אף אחד לא עזר לי, הסתדרתי לבד.']];B(head('מי עזר לך בחופשה?','גם עזרה קטנה נחשבת')+`<div class="opts" id="op">${o.map(([t],i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')}</div>`);
+ $('op').onclick=e=>{const b=e.target.closest('.opt');if(!b||$('next'))return;b.classList.add('good');const t='בחופשה '+o[b.dataset.i][1];st.posts=st.posts.filter(x=>x.k!='vac');st.posts.unshift({k:'vac',l:1,t});save();good('<b>'+t+'</b> ומיהו בעצם אדם טוב? זאת השאלה של דורית, ואליה ממשיכים.')}}
+function pick(it,p){const gap=it.s.includes('___');B(head(it.q||(gap?'מה חסר?':'מה מתאים?'),p)+(it.read?readBox(0):'')+`<div class="stage"><p class="big">${it.s.replace('___','<span class="gap" id="gp">&nbsp;</span>').replace('___','<span class="gap" id="gp2">&nbsp;</span>')}</p>${keyOf(it.s)?'<button class="play" id="ps0" data-t="להקשיב" style="margin:16px auto 0">להקשיב</button>':''}</div><div class="opts ${it.long||it.o.some(o=>o.length>16)?'':'row'}" id="op">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`);
+ if($('ps0')){$('ps0').onclick=()=>cur&&cur.btn===$('ps0')?hush():say(it.s,'ronit',0,$('ps0'),()=>{});$('ps0').click()}
+ opts(it,()=>{if(gap){const z=it.o[it.r].split(', ');if($('gp2')){$('gp').textContent=z[0];$('gp2').textContent=z[1];$('gp2').classList.add('good')}else $('gp').textContent=it.o[it.r];$('gp').classList.add('good')}if(it.full)setTimeout(()=>hear(it.full),0);return it.full?sentence(it.full)+(it.ok===it.full?'':it.ok):it.ok||it.hint})}
+const KB=['קראטוןםפ','שדגכעיחלךף','זסבהנמצתץ'],POS={KeyE:'ק',KeyR:'ר',KeyT:'א',KeyY:'ט',KeyU:'ו',KeyI:'ן',KeyO:'ם',KeyP:'פ',KeyA:'ש',KeyS:'ד',KeyD:'ג',KeyF:'כ',KeyG:'ע',KeyH:'י',KeyJ:'ח',KeyK:'ל',KeyL:'ך',Semicolon:'ף',KeyZ:'ז',KeyX:'ס',KeyC:'ב',KeyV:'ה',KeyB:'נ',KeyN:'מ',KeyM:'צ',Comma:'ת',Period:'ץ'};
+function kbd(){const t=$('ans');if(!t)return;const on=()=>st.kb!==0,w=document.createElement('div');w.className='kbw';w.innerHTML=`<div class="kb" dir="ltr" id="kb" aria-label="מקלדת עברית">${KB.map((x,i)=>`<div>${[...x].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}${i==2?'<button type="button" data-c="del" class="wd" aria-label="מחיקה">⌫</button>':''}</div>`).join('')}<div><button type="button" data-c=".">.</button><button type="button" data-c=",">,</button><button type="button" data-c=" " class="sp">רווח</button><button type="button" data-c="?">?</button></div></div><div class="links"><button type="button" id="kt"></button></div>`;(t.closest('form')||t).after(w);
+ const sh=()=>{$('kb').hidden=!on();$('kt').textContent=on()?'להסתיר את המקלדת':'להציג מקלדת עברית';on()?t.setAttribute('inputmode','none'):t.removeAttribute('inputmode')};sh();$('kt').onclick=()=>{st.kb=on()?0:1;save();sh();t.focus()};
+ const put=c=>{if(t.disabled)return;const a=t.selectionStart??t.value.length,b=t.selectionEnd??a;if(c==='del')t.setRangeText('',a===b?Math.max(0,a-1):a,b,'end');else t.setRangeText(c,a,b,'end');t.focus({preventScroll:true})};
+ $('kb').onpointerdown=e=>{if(e.target.closest('button'))e.preventDefault()};$('kb').onclick=e=>{const b=e.target.closest('button');b&&put(b.dataset.c)};
+ /* מקלדת מחשב בספרדית או באנגלית: המקש כותב את האות העברית שבאותו מקום */
+ t.onkeydown=e=>{if(on()&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&POS[e.code]&&!/[\u0590-\u05FF]/.test(e.key)&&!(/Comma|Period/.test(e.code)&&t.tagName==='TEXTAREA')){e.preventDefault();put(POS[e.code])}}}
+const loose=s=>norm(s).replace(/יי/g,'י').replace(/וו/g,'ו'),sound=s=>loose(s).replace(/ט/g,'ת').replace(/ק/g,'כ').replace(/ח/g,'כ').replace(/ס/g,'ש').replace(/ע/g,'א');
+function type(it,p){B(head(it.tag==='vocab'?'איזו מילה זאת?':'מה הצורה הנכונה?',p)+`<div class="stage"><p class="was">${it.was}</p><p class="big">${it.s.replace('___','<span class="gap" id="gp">&nbsp;</span>')}</p></div><form class="type" id="fm"><input id="ans" aria-label="התשובה שלכם" placeholder="כותבים כאן" autocomplete="off" autocorrect="off" spellcheck="false" dir="rtl"><button class="main">בודקים</button></form><div class="links"><button id="hp">רמז</button><button id="sh" hidden>להראות לי</button></div>`);
+ kbd();let n=0;const done=m=>{if(/^התשובה:/.test(m))track(it,'shown');document.querySelector('.kbw').remove();$('gp').textContent=it.r;$('gp').classList.add('good');$('fm').hidden=true;$('body').querySelector('.links').hidden=true;$('hint')&&$('hint').remove();good(m)};
+ $('ans').focus({preventScroll:true});$('hp').onclick=()=>{wrong(it,'(רמז)');hint(it.hint);$('sh').hidden=false};$('sh').onclick=()=>done('התשובה: <b>'+it.r+'</b>');
+ $('fm').onsubmit=e=>{e.preventDefault();const a=norm($('ans').value);if(!a)return;if([it.r,...it.alt].some(x=>norm(x)===a||norm(x)===a.replace(/^(אדם|הוא) /,'')))return done(n?'עכשיו זה נכון.':'נכון.');
+  if(/[a-z]/i.test(a))return hint('המקלדת באנגלית או בספרדית. צריך לעבור לעברית.');if([it.r,...it.alt].some(x=>loose(x)===loose(a))){track(it,'sp');return done('נכון. הכתיב המלא: <b>'+it.r+'</b>')}if(sound(it.r)===sound(a)){track(it,'sp');hint('הצורה נכונה, ויש טעות כתיב קטנה. בדקו את האותיות.');$('ans').select();return}const so=it.soft&&it.soft[a.replace(/^(אדם|הוא) /,'')];if(so){track(it,'alt');hint(so);$('ans').select();return}n++;wrong(it,a);hint(it.r.startsWith('התנדב')||it.r==='מתנדבים'?hPast(a,it.r)||it.hint:it.hint);$('sh').hidden=n<2;$('ans').select()}}
+function order(it,p){const idx=it.t.map((_,i)=>i).sort((a,b)=>(a*7+3)%it.t.length-(b*7+3)%it.t.length||a-b);let out=[];
+ B(head(it.q,'בונים משפט שלם. יש מילה אחת מיותרת')+(it.img?`<svg class="post-card" viewBox="0 0 120 70" role="img" aria-label="ציור של מקום">${PLACES[1].g}</svg>`:'')+`<div class="stage"><div class="tiles line" id="ln"></div><div class="tiles" id="bk"></div></div><button class="main" id="ck" disabled>בודקים</button>`);
+ const draw=()=>{const t=i=>`<button class="tile" data-i="${i}">${it.t[i]}</button>`;$('ln').innerHTML=out.map(t).join('');$('bk').innerHTML=idx.filter(i=>!out.includes(i)).map(t).join('');$('ck').disabled=out.length<2};draw();
+ $('bk').onclick=e=>{const i=e.target.dataset.i;if(i){out.push(+i);draw()}};$('ln').onclick=e=>{const i=e.target.dataset.i;if(i&&!$('ck').hidden){out=out.filter(x=>x!=i);draw()}};
+ $('ck').onclick=()=>{const a=out.map(i=>it.t[i]).join(' ');if(a===it.r||(it.alt||[]).includes(a)){if(a!==it.r)track(it,'alt');$('ck').hidden=true;$('ln').style.background='var(--ice)';$('bk').hidden=true;$('hint')&&$('hint').remove();good('<b>'+a+(it.end||'.')+'</b>'+(a===it.r?'':(it.altNote||' גם הסדר הזה נכון.')))}else{wrong(it,a);hint(out.length===it.t.length?'השתמשתם בכל המילים, אבל אחת מיותרת.':it.hint)}}}
+function chain(it,p){const links=[];let goal='להתנדב';const ex={0:'לאהוב אנשים',1:'להקשיב',2:'לדבר פחות'};
+ const draw=()=>{B(head('כדי '+esc(goal)+' צריך...','הסוף של המשפט הראשון פותח את המשפט השני')+(links.length?'':'<div class="fb"><b>דוגמה:</b> כדי לבשל, צריך <b>לקנות ירקות</b>.<br>כדי <b>לקנות ירקות</b>, צריך ללכת לשוק.</div>')+`<div class="chain">${links.map(x=>`<p>${esc(x)}</p>`).join('')}</div><form class="type" id="fm"><input id="ans" aria-label="המשך המשפט" placeholder="למשל: ${ex[links.length]}" autocomplete="off" dir="rtl"><button class="main">מחברים</button></form><p class="small" style="margin-top:12px">משפט ${links.length+1} מתוך 2. בודקים רק אם הפועל בצורה הנכונה.</p>`);kbd();$('ans').focus({preventScroll:true});
+  $('fm').onsubmit=e=>{e.preventDefault();let a=$('ans').value.trim().replace(/[.!]+$/,'').replace(/^(צריך|צריכים)\s+/,'');const w=norm(a).split(' ')[0];if(!w)return;
+   if(/[a-z]/i.test(a))return hint('צריך לעבור למקלדת בעברית.');
+   if(/^(אני|אתה|את|הוא|היא|אנחנו|הם|הן|מתנדב|לומד|עוזר|עובד|אוהב|רוצה|חושב|עושה|מקשיב|מדבר)(ת|ים|ות)?$/.test(w)){wrong(it,'צריך '+a);return hint('אחרי "צריך" בא שם פועל: ל... למשל: ללמוד, לעזור. אפשר גם שם עצם: צריך סבלנות.')}
+   links.push('כדי '+goal+' צריך '+a);if(links.length==2){st.posts=st.posts.filter(x=>x.k!='chain');st.posts.push({k:'chain',l:1,t:links.join('. ')+'.'});save();B(head('השרשרת שלכם',p)+`<div class="chain">${links.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`);return good('שני משפטים מחוברים. נסו לקרוא אותם בקול.')}
+   goal=/^ל./.test(w)&&!/^(לב|לחם|לילה)$/.test(w)?a:'להשיג '+a;draw()}};draw()}
+
+let mic=null;function stopMic(){if(mic){try{mic.stream.getTracks().forEach(t=>t.stop())}catch(e){}mic=null}}
+function speak(it,p){if(it.id===0)it={...it,model:vtext(st.vac||['הייתי בים','קראתי ספר','היה לי כיף','כי פגשתי חברים'])};B(head(it.q,it.sub||p)+`<div class="stage">${it.who?`<div class="post" style="margin-bottom:22px">${face(it.who)}<p><b>${P[it.who].n}</b><br>${it.ask}</p>${keyOf(it.ask)?'<button class="play mini" id="pq" aria-label="לשמוע את נועם"></button>':''}</div>`:''}${it.steps?`<ol class="todo">${it.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${it.steps?`<p class="small" style="margin:-8px 0 18px"><b>אחרי ההקלטה תבדקו:</b> ${it.use.join(' · ')}</p>`:''}<button class="rec" id="rc">מדברים</button><p id="rt" style="text-align:center"><b>למה מקליטים?</b> שומעים את עצמכם פעם אחת, ומשפרים דבר אחד בניסיון השני.</p><p class="small" style="text-align:center">ההקלטה נשארת במכשיר ונמחקת כשסוגרים את הדף. אין בדיקה אוטומטית.</p><div id="tk"></div>${it.id===1&&st.top?`<p style="text-align:center">המילים שבחרתם: <b>${st.top.map(esc).join(', ')}</b></p>`:""}${it.id===0?`<p class="vac" style="text-align:center"><span class="q">${BQ.map(x=>x[0]).join(" · ")}</span></p>`:""}<label id="up" class="ghost" style="display:block;text-align:center;cursor:pointer" hidden>לצרף הקלטה מהטלפון<input type="file" id="fl" accept="audio/*" style="position:absolute;opacity:0;width:1px;height:1px"></label></div><div id="af" hidden><h3>${it.id===0?'מה נועם כבר יודע עליכם?':'בודקים את עצמנו: מה היה בהקלטה?'}</h3><div class="selfc" id="sc">${it.use.map(u=>`<button aria-pressed="false">${u}</button>`).join('')}</div><div class="links" style="margin:14px 0"><button id="md">${keyOf(it.model)?"להקשיב לדוגמה":"לראות דוגמה"}</button></div><p id="mt" class="fb" hidden>${it.model}</p><button class="main" id="ps">${it.id===0||it.id===3?"ממשיכים":"לשמור ולהמשיך"}</button></div>`);
+ if($('pq')){$('pq').onclick=()=>cur&&cur.btn===$('pq')?hush():say(it.ask,it.who,0,$('pq'),()=>{});$('pq').click()}
+ let sec=0,on=0;const put=u=>{(takes[it.id]=takes[it.id]||[]).push(u);const a=document.createElement('div');a.className='take';a.innerHTML=`<span class="small">ניסיון ${takes[it.id].length}</span>`;const au=new Audio(u);au.controls=true;a.append(au);$('tk').append(a)};
+ const stop=()=>{on=0;clearInterval(timer);$('rc').classList.remove('on');$('rc').textContent='שוב';$('af').hidden=false;if(mic&&mic.state!=='inactive')mic.stop();else $('rt').textContent='דיברתם '+(sec==1?'שנייה אחת':sec+' שניות')+'. אפשר לנסות שוב, או להמשיך.'};
+ $('rc').onclick=async()=>{if(on)return stop();hush();on=1;sec=0;$('rc').disabled=true;stopMic();
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});if($('vRun').hidden||!$('rc')){s.getTracks().forEach(t=>t.stop());return}mic=new MediaRecorder(s);const d=[];mic.ondataavailable=e=>d.push(e.data);mic.onstop=()=>{s.getTracks().forEach(t=>t.stop());if($('tk')){put(URL.createObjectURL(new Blob(d,{type:d[0]&&d[0].type})));$('rt').textContent=takes[it.id].length<2?'הקשיבו פעם אחת. מה תרצו לשפר? לחצו "שוב".':'הקשיבו לשני הניסיונות. השני טוב יותר?'}};mic.start()}
+  catch(e){mic=null;if(!$('up'))return;$('up').hidden=false}
+  $('rc').disabled=false;$('rc').classList.add('on');const tick=()=>{$('rc').textContent='עוצרים';$('rt').textContent=(mic?'מקליטים: ':'המיקרופון חסום כאן, אז מדברים בקול: ')+(20-sec)+' שניות'};tick();timer=setInterval(()=>{sec++;sec>=20?stop():tick()},1000)};
+ $('fl').onchange=()=>{const f=$('fl').files[0];if(f){put(URL.createObjectURL(f));$('af').hidden=false}};
+ $('sc').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+ $('md').onclick=()=>{$('mt').hidden=false;if(keyOf(it.model))say(it.model,'erez',0)};
+ $('ps').onclick=()=>{const u=[...$('sc').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);st.posts=st.posts.filter(x=>x.k!='speak'+it.id);st.posts.push({k:'speak'+it.id,l:run.l,t:(it.id===3?'הודעה לדנה':it.id===2?'סיפור: '+it.q:'תגובה קולית: '+it.q),u});save();adv()}}
+function write(it,p){B(head('מה דעתכם?',p)+`<div class="post">${face('noam')}<p><b>נועם</b><br>אם אין לי זמן להתנדב, אני אדם פחות טוב? לא! מי שעוזר לאמא שלו בבית הוא גם אדם טוב.</p><button class="play mini" id="pq" aria-label="לשמוע את נועם"></button></div><div class="selfc" id="sc" style="margin:14px 0">${st.g==="f"?"<button>אני מסכימה, כי </button><button>אני לא מסכימה, כי </button>":"<button>אני מסכים, כי </button><button>אני לא מסכים, כי </button>"}</div><textarea id="ans" dir="rtl" aria-label="התגובה שלכם" placeholder="שניים או שלושה משפטים"></textarea><p class="small" style="margin:6px 0 14px">התשובה נשמרת רק במכשיר הזה, ולא נשלחת למורה. נסו להשתמש ב: יותר טוב / פחות טוב, כדי, בשביל, מי ש...</p><button class="main" id="ck">בודקים ושומרים</button>`);
+ $('pq').onclick=()=>cur&&cur.btn===$('pq')?hush():say(NT,'noam',0,$('pq'),()=>{});$('pq').click();
+ kbd();let tries=0;$('sc').onclick=e=>{const b=e.target.closest('button');if(b){$('ans').value=b.textContent+$('ans').value.replace(/^אני (לא )?מסכימ?ה?ם?, כי /,'');$('ans').focus()}};
+ /* הצעות בלבד. אי אפשר לבדוק עברית חופשית אוטומטית, ולכן לא חוסמים ולא מסמנים טעות */
+ const tips=(a,n)=>{const m=n.match(/(?:^| )כדי (?!ל|ש)(\S+)/),q=/\?/.test(a)?null:n.match(/(?:^| )(?:הוא|היא|זה|זאת) מי (חושב|עוזר|אוהב|מתנדב|רוצה|עושה)\S*/);const o=[];
+  if(m)o.push(`כתבתם "${esc(m[0].trim())}". לפני אדם או דבר: <b>בשביל</b>. לפני שם פועל: <b>כדי ל...</b>`);if(q)o.push(`כתבתם "${esc(q[0].trim())}". אולי חסרה ש: <b>מי ש...</b>`);
+  if(n.split(' ').length<8)o.push('אפשר להוסיף עוד משפט, למשל דוגמה מהחיים.');if(!/(^| )ו?(כי|בגלל|לכן|מפני|משום|כיוון|בזכות|הרי)( |$|ש)/.test(n))o.push('אפשר להסביר למה, למשל עם "כי...".');
+  if(!/כדי|בשביל|מי ש|יותר טוב|פחות טוב|על מנת|למען|במטרה/.test(n))o.push('אפשר להוסיף ביטוי מהשיעור: כדי, בשביל, מי ש..., יותר טוב.');return o.slice(0,2)};
+ const send=a=>{st.posts=st.posts.filter(x=>x.k!='write');st.posts.push({k:'write',l:2,t:a.slice(0,600)});save();$('ck').hidden=true;$('ans').disabled=true;document.querySelector('.kbw')&&document.querySelector('.kbw').remove();$('hint')&&$('hint').remove();
+  good(`<b>נשמר במכשיר שלכם.</b> אפשר להביא את התגובה לשיעור ולקרוא אותה.<br><br><span class="small">דוגמה לתגובה אחרת:</span><br>${st.g==='f'?'אני מסכימה':'אני מסכים'} עם נועם, כי לא לכולם יש זמן להתנדב. מי שעוזר בבית עושה משהו חשוב בשביל המשפחה שלו. אבל לדעתי יותר טוב לעזור גם לשכנים, כדי שהקהילה תהיה חזקה.`)};
+ $('ck').onclick=()=>{const a=$('ans').value.trim(),n=norm(a);if(!n)return hint('כתבו לפחות משפט אחד.');if(!/[\u0590-\u05FF]/.test(a))return hint('צריך לעבור למקלדת בעברית.');const o=tips(a,n);if(!o.length||tries++)return send(a);track(it,'tip');hint('<b>לפני ששומרים, שווה לבדוק:</b><br>'+o.join('<br>'));$('ck').textContent='שומרים'}}
+const tal=l=>{const c=tally(l),n=[['first','נכון בניסיון הראשון'],['fixed','תיקנתם לבד'],['hint','נכון אחרי רמז'],['shown','ראיתם את התשובה'],['free','פעילויות פתוחות'],['skip','עוד לא סיימתם']].filter(([k])=>c[k]);return `<div class="stage"><h3>מה עשיתם</h3><div class="tal" id="tal">${n.map(([k,t])=>`<span><b>${c[k]}</b> ${t}</span>`).join('')}</div><p class="small" style="margin-top:10px">הכול נשמר רק במכשיר הזה. המורה תראה רק את מה שתשלחו לה בכרטיס.</p></div>`};
+/* כרטיס למורה: הסטודנט מעתיק ושולח בעצמו. שום דבר לא נשלח מהאפליקציה */
+const mySentence=l=>{const f=k=>(st.posts.find(x=>x.l===l&&x.k===k)||{}).t;return (l===1?f('top'):f('write'))||''};
+const cardText=(l,s,q)=>{const c=tally(l),g=c.first+c.fixed+c.hint+c.shown,n=L[l].s.length,e=st.err.filter(x=>x.l===l),t={};e.forEach(x=>t[x.tag]=(t[x.tag]||0)+1);
+ const hard=Object.keys(t).sort((a,b)=>t[b]-t[a]).slice(0,2).map(k=>TAG[k]),one=x=>String(x).replace(/\s+/g,' ').trim(),seen=new Set(),ex=[...e].reverse().filter(x=>x.a!=='(רמז)'&&x.r&&x.a.length<45&&!seen.has(x.r)&&seen.add(x.r)).slice(0,3).map(x=>'- נכון: '+one(x.r)+' | אני עניתי: '+one(x.a));
+ return ['תרגול עברית, '+L[l].d+': '+st.name,'סיימתי '+Math.min(st.done[l],n)+' מתוך '+n+' שלבים',g?'נכון בניסיון הראשון: '+c.first+' מתוך '+g:'',c.skip?'תרגילים שעוד לא סיימתי: '+c.skip:'',hard.length?'היה לי קשה: '+hard.join(', '):'',ex.length?'טעויות לדוגמה:\n'+ex.join('\n'):'',one(s)?(l===1?'המשפט שלי: ':'התשובה שלי לנועם: ')+one(s):'',one(q)?'שאלה לשיעור: '+one(q):''].filter(Boolean).join('\n')};
+function card(l){const k=(st.card=st.card||{})[l]=st.card[l]||{},s=k.s==null?mySentence(l):k.s;
+ $('cd').innerHTML=`<h2 style="font-size:24px">כרטיס למורה</h2><p class="small" style="margin:4px 0 16px">מעתיקים ושולחים למורה בוואטסאפ או במייל. שום דבר לא נשלח לבד.</p><label for="cs"><b>${l===1?'המשפט שלי':'התשובה שלי לנועם'}</b></label><textarea id="cs" dir="rtl" maxlength="600" style="min-height:84px;margin:6px 0 16px" placeholder="${l===1?'אדם טוב הוא מי ש...':'אני חושב או חושבת ש...'}">${esc(s)}</textarea><label for="ans"><b>שאלה לשיעור</b> <span class="small">(לא חובה)</span></label><textarea id="ans" dir="rtl" maxlength="300" style="min-height:64px;margin-top:6px" placeholder="דבר אחד שלא הבנתי, או שרוצים לשאול"></textarea><details class="rd" style="margin-top:16px" open><summary>מה המורה תקבל</summary><textarea id="cv" readonly dir="rtl" style="border:0;padding:0 0 10px;min-height:190px;font-size:16px;resize:none"></textarea></details><button class="main" id="cc">להעתיק את הכרטיס</button><p id="cm" class="fb good" role="status" hidden></p>`;
+ $('ans').value=k.q||'';kbd();const up=()=>{k.s=$('cs').value;k.q=$('ans').value;save();$('cv').value=cardText(l,k.s,k.q);$('cv').style.height='auto';$('cv').style.height=$('cv').scrollHeight+'px';$('cm').hidden=true};
+ $('cs').oninput=$('ans').oninput=up;$('cd').addEventListener('click',e=>{if(e.target.closest('.kb'))setTimeout(up,0)});$('ans').onkeyup=up;up();
+ $('cc').onclick=async()=>{up();const t=$('cv').value;let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch(e){try{$('cv').focus();$('cv').select();ok=document.execCommand('copy')}catch(x){}}
+  $('cm').hidden=false;$('cm').textContent=ok?'הועתק. עכשיו פותחים את השיחה עם המורה ומדביקים.':'ההעתקה לא הצליחה. הטקסט מסומן: לחיצה ארוכה, ואז "העתקה".';if(!ok){$('cv').focus();$('cv').select()}$('cm').scrollIntoView({block:'nearest'})}}
+function finish(){const l=run.l,mine=st.posts.filter(x=>x.l==l),e=st.err.filter(x=>x.l==l),c={};e.forEach(x=>c[x.tag]=(c[x.tag]||0)+1);const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+ B(head(l==1?'התגובה שלכם לדורית':'זה הקול שלכם, אז ועכשיו',L[l].d+' הסתיים')+`<div class="stage can"><h3>עכשיו אתם יכולים</h3>${L[l].can.map(x=>`<p>${x}</p>`).join('')}</div>`+(l==1?`<div class="post">${face('ronit')}<p><b>מאיה</b><br>${RPOST}</p></div>`:'')+mine.map(x=>`<div class="post mine"><span class="me">אני</span><p>${esc(x.t)}${x.u&&x.u.length?`<br><span class="small">השתמשתי ב: ${x.u.map(esc).join(', ')}</span>`:''}</p></div>`).join('')+'<div id="cmp"></div>'+tal(l)+`<div class="stage" id="cd"></div><div class="fb good">${top?`<b class="h">מה שווה לחזק: ${TAG[top]}</b>${l==1&&top!=='listen'?'זה יחכה לכם בחימום של שיעור 2.':'כדאי לשאול על זה בשיעור הבא.'}`:'<b class="h">אין כרגע טעויות לחזור עליהן.</b>'}</div><button class="main" id="nx">${l==1?'לשיעור 2':'לדף הפתיחה'}</button>`);
+ [1,2].forEach(k=>{if(takes[k]&&(l==2||k==1)){const a=new Audio(takes[k].at(-1));a.controls=true;const d=document.createElement('div');d.className='take';d.textContent='הקלטה משיעור '+k;d.append(a);$('cmp').append(d)}});
+ card(l);$('nx').onclick=()=>l==1?lesson(2):home();scrollTo(0,0)}
+
+$('home').onclick=home;$('exit').onclick=()=>lesson(run.l);
+const route=()=>{let x=location.hash.slice(1);solo=1;document.body.classList.toggle('solo',!!solo);x=x.replace('student-','lesson-');/^lesson-[12]$/.test(x)&&st.g?lesson(+x.slice(-1)):home()};addEventListener('hashchange',route);route();
+}
+</script>
+</body></html>
