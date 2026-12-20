@@ -603,8 +603,8 @@ function chain(it,p){let n=0;const full=x=>`<p>כדי ${x.g}, צריך <b>${x.o[
 
 function adj(it,p){let n=0,step=0;const F=['הוא, יחיד','היא, יחידה','הם, רבים','הן, רבות'];
  const draw=()=>{const x=it.w[n],all=A5[x.a];let o=step?[...all]:Object.keys(A5);o=[...o.slice((n*2+1)%o.length),...o.slice(0,(n*2+1)%o.length)];
-  B(head(step?'ומה הצורה הנכונה?':'איזה שם תואר מתאים?',step?'מסתכלים על המילה המודגשת':'קודם המשמעות, אחר כך הצורה')+`<p class="small" style="margin-bottom:8px">משפט ${n+1} מתוך ${it.w.length}</p><div class="stage"><p class="big">${(step?x.s.replace(x.n,`<mark>${x.n}</mark>`):x.s).replace('___',`<span class="gap">${step?x.a.slice(0,-1)+'...':'&nbsp;'}</span>`)}</p></div><div class="opts row" id="op">${o.map(y=>`<button class="opt">${y}</button>`).join('')}</div>`);
-  $('op').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.matches('.bad,.soft')||$('nx'))return;const v=b.textContent;
+  B(head(step?'ומה הצורה הנכונה?':'איזה שם תואר מתאים?',step?'בחרתם מילה נכונה. עכשיו מתאימים אותה למילה המודגשת':'קודם בוחרים מילה לפי המשמעות. את הצורה בוחרים בשלב הבא')+`<p class="small" style="margin-bottom:8px">משפט ${n+1} מתוך ${it.w.length}</p><div class="stage"><p class="big">${(step?x.s.replace(x.n,`<mark>${x.n}</mark>`):x.s).replace('___',`<span class="gap">${step?x.a.slice(0,-1)+'...':'&nbsp;'}</span>`)}</p></div><div class="opts row" id="op">${o.map(y=>`<button class="opt" data-v="${y}">${step?y:two(A5[y][0],A5[y][1])}</button>`).join('')}</div>`);
+  $('op').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.matches('.bad,.soft')||$('nx'))return;const v=b.dataset.v;
    if(!step&&v!==x.a){if(x.soft&&x.soft[v]){b.classList.add('soft');track(it,'alt');return hint(x.soft[v])}b.classList.add('bad');wrong({...it,sub:n+'-0',tag:'vocab',r:x.a,miss:0},v);return hint(x.h)}
    if(!step){fx(1);step=1;return draw()}
    if(v!==all[x.g]){b.classList.add('bad');wrong({...it,sub:n+'-1',r:all[x.g],miss:0},v);return hint(x.x||x.n+' = '+F[x.g]+'.')}
